@@ -40,10 +40,11 @@ export function MoveStageDialog({
         const result = await moveLeadStage(leadId, newStageId);
         if (result.error) {
           toast.error(result.error);
-          return;
+          return false;
         }
         toast.success(isClosed ? "Lead reopened" : "Lead moved successfully");
         onMoved(newStageId);
+        return true;
       }}
     />
   );

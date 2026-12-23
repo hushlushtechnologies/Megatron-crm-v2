@@ -92,7 +92,7 @@ export async function getRecentInventoryActivity(limit = 20): Promise<InventoryA
     id ? (profiles?.find((p) => p.id === id)?.full_name ?? "Unknown") : "System";
 
   function formatAED(value: number | null) {
-    return value === null ? "—" : `AED ${value.toLocaleString()}`;
+    return value === null ? "—" : `AED ${value.toLocaleString("en-AE")}`;
   }
 
   const merged: InventoryActivityEntry[] = [

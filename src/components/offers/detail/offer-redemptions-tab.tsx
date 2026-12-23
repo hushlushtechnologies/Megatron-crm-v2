@@ -79,7 +79,7 @@ export function OfferRedemptionsTab({ detail, canReverse }: OfferRedemptionsTabP
           caption={
             detail.maxRedemptions === null
               ? "No limit set"
-              : `of ${detail.maxRedemptions.toLocaleString()} allowed`
+              : `of ${detail.maxRedemptions.toLocaleString("en-AE")} allowed`
           }
         />
 
@@ -89,9 +89,7 @@ export function OfferRedemptionsTab({ detail, canReverse }: OfferRedemptionsTabP
           convention exists to avoid. formatFils renders the exact value.
         */}
         <div className="surface-card flex flex-col justify-center gap-1 p-4">
-          <p className="text-text-subtle text-xs font-medium tracking-wide uppercase">
-            Discount given
-          </p>
+          <p className="text-text-subtle text-xs font-medium tracking-wide uppercase">Discount given</p>
 
           <p className="text-h4 text-text-primary font-semibold tabular-nums">
             {formatFils(BigInt(detail.totals.discountGivenFils))}
@@ -175,7 +173,9 @@ export function OfferRedemptionsTab({ detail, canReverse }: OfferRedemptionsTabP
                   <p className="text-body-sm text-text-muted border-border bg-card-hover/40 rounded-md border px-3 py-2">
                     Given under the campaign&apos;s terms at the time:{" "}
                     <strong className="text-text-primary font-medium">
-                      {thenType === "percentage" ? `${String(thenValue)}% off` : `AED ${String(thenValue)} off`}
+                      {thenType === "percentage"
+                        ? `${String(thenValue)}% off`
+                        : `AED ${String(thenValue)} off`}
                     </strong>
                     . The campaign has been edited since — this redemption keeps what it was given.
                   </p>
@@ -214,22 +214,17 @@ export function OfferRedemptionsTab({ detail, canReverse }: OfferRedemptionsTabP
 
       {/* ---- Reversal ---- */}
 
-      <Modal
-        isOpen={reversing !== null}
-        onClose={() => setReversing(null)}
-        title="Reverse this redemption?"
-      >
+      <Modal isOpen={reversing !== null} onClose={() => setReversing(null)} title="Reverse this redemption?">
         <div className="flex flex-col gap-4">
           <p className="text-body-sm text-text-muted">
-            The redemption stays on the record as reversed — it is not deleted. The usage counts
-            come back down, so the campaign and any code regain one use.
+            The redemption stays on the record as reversed — it is not deleted. The usage counts come back
+            down, so the campaign and any code regain one use.
           </p>
 
           {reversing && (
             <div className="border-border bg-card-hover/40 rounded-lg border px-3 py-2">
               <p className="text-body-sm text-text-primary font-medium">
-                {reversing.customerName ?? "Unknown customer"} ·{" "}
-                {formatFils(BigInt(reversing.discountFils))}
+                {reversing.customerName ?? "Unknown customer"} · {formatFils(BigInt(reversing.discountFils))}
               </p>
               <p className="text-text-subtle text-xs">{formatDateTimeFull(reversing.redeemedAt)}</p>
             </div>
@@ -246,8 +241,8 @@ export function OfferRedemptionsTab({ detail, canReverse }: OfferRedemptionsTabP
           />
 
           <p className="text-body-sm text-text-muted">
-            This does not change the deal&apos;s own pricing. If the deal is still open, its price
-            needs updating separately.
+            This does not change the deal&apos;s own pricing. If the deal is still open, its price needs
+            updating separately.
           </p>
 
           <div className="flex justify-end gap-2">

@@ -207,8 +207,8 @@ export async function adjustCustomerPointsAction(input: unknown): Promise<Result
     error: null,
     message:
       v.points > 0
-        ? `${v.points.toLocaleString()} points added.`
-        : `${Math.abs(v.points).toLocaleString()} points taken away.`,
+        ? `${v.points.toLocaleString("en-AE")} points added.`
+        : `${Math.abs(v.points).toLocaleString("en-AE")} points taken away.`,
   };
 }
 
@@ -270,7 +270,7 @@ export async function reservePointsForDealAction(
   return {
     error: null,
     reservationId: data as string,
-    message: `${v.points.toLocaleString()} points held against this deal.`,
+    message: `${v.points.toLocaleString("en-AE")} points held against this deal.`,
   };
 }
 

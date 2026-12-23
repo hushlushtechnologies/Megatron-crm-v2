@@ -61,7 +61,7 @@ export async function getCarDetail(carId: string) {
   const findName = (id: string | null) => profiles?.find((p) => p.id === id)?.full_name ?? "Unknown";
 
   function formatAED(value: number | null) {
-    return value === null ? "—" : `AED ${value.toLocaleString()}`;
+    return value === null ? "—" : `AED ${value.toLocaleString("en-AE")}`;
   }
 
   // The `as const` on every `type:` literal below is required — without it,

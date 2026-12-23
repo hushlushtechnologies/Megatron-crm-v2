@@ -26,7 +26,9 @@ export function WarrantyInspectionTab({ car }: { car: CarDetail }) {
             <DetailRow label="Expiry Date" value={car.warranty_expiry_date} />
             <DetailRow
               label="Mileage Limit"
-              value={car.warranty_mileage_limit ? `${car.warranty_mileage_limit.toLocaleString()} km` : null}
+              value={
+                car.warranty_mileage_limit ? `${car.warranty_mileage_limit.toLocaleString("en-AE")} km` : null
+              }
             />
             <DetailRow label="Notes" value={car.warranty_notes} />
           </>

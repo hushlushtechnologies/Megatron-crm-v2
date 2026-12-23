@@ -74,7 +74,7 @@ export function EnquiryCustomerVehicleCard({
           {vehicle.mileageKm === null ? (
             <EnquiryFieldEmpty>Not given</EnquiryFieldEmpty>
           ) : (
-            `${vehicle.mileageKm.toLocaleString()} km`
+            `${vehicle.mileageKm.toLocaleString("en-AE")} km`
           )}
         </EnquiryField>
 

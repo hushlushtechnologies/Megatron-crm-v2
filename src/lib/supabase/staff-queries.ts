@@ -98,6 +98,7 @@ export async function getStaffList(): Promise<StaffListResult> {
     // A profile with no name still has to be findable and actionable, so it
     // gets its code rather than an empty cell.
     fullName: row.full_name?.trim() || row.staff_code || "Unnamed account",
+    nameOnFile: row.full_name?.trim() ?? "",
     email: emails.get(row.id) ?? null,
     avatarUrl: row.avatar_url,
     roleId: row.role_id,

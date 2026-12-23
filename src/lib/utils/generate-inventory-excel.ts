@@ -48,7 +48,7 @@ export async function generateInventoryExcel(rows: ExportRow[]): Promise<Buffer>
 
   sheet.mergeCells("B2:D2");
   sheet.getCell("B2").value =
-    `Generated ${new Date().toLocaleString()} · ${rows.length} vehicle${rows.length === 1 ? "" : "s"}`;
+    `Generated ${new Date().toLocaleString("en-AE", { timeZone: "Asia/Dubai" })} · ${rows.length} vehicle${rows.length === 1 ? "" : "s"}`;
   sheet.getCell("B2").font = { size: 9, color: { argb: "FF6B7280" } };
 
   sheet.getRow(3).values = [];
@@ -115,7 +115,7 @@ export async function generateInventoryExcel(rows: ExportRow[]): Promise<Buffer>
       status: row.status ?? "",
       fuel: row.fuel ?? "",
       transmission: row.transmission ?? "",
-      created: new Date(row.created_at).toLocaleDateString(),
+      created: new Date(row.created_at).toLocaleDateString("en-AE", { timeZone: "Asia/Dubai" }),
     });
   });
 

@@ -93,7 +93,7 @@ export function StaffEditDialog({
           label="Full name"
           name="fullName"
           required
-          defaultValue={staff.fullName}
+          defaultValue={staff.nameOnFile}
           error={fieldErrors.fullName}
         />
 
@@ -119,7 +119,10 @@ export function StaffEditDialog({
         </p>
 
         {error && (
-          <p role="alert" className="border-danger/30 bg-danger/[0.04] text-danger rounded-xl border px-3 py-2 text-[12px]">
+          <p
+            role="alert"
+            className="border-danger/30 bg-danger/[0.04] text-danger rounded-xl border px-3 py-2 text-[12px]"
+          >
             {error}
           </p>
         )}
@@ -181,7 +184,12 @@ export function StaffRoleDialog({
           <Button variant="ghost" onClick={onClose} disabled={isPending}>
             Cancel
           </Button>
-          <Button type="submit" form="staff-role-form" isLoading={isPending} disabled={assignable.length === 0}>
+          <Button
+            type="submit"
+            form="staff-role-form"
+            isLoading={isPending}
+            disabled={assignable.length === 0}
+          >
             Change role
           </Button>
         </>
@@ -228,14 +236,17 @@ export function StaffRoleDialog({
           <div className="border-warning/30 bg-warning/[0.04] flex items-start gap-2.5 rounded-xl border px-3 py-2.5">
             <AlertTriangle className="text-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <p className="text-text-muted text-[12px]">
-              This account holds the protected role. If it is the last active one, the change will be refused —
-              promote someone else first.
+              This account holds the protected role. If it is the last active one, the change will be refused
+              — promote someone else first.
             </p>
           </div>
         )}
 
         {error && (
-          <p role="alert" className="border-danger/30 bg-danger/[0.04] text-danger rounded-xl border px-3 py-2 text-[12px]">
+          <p
+            role="alert"
+            className="border-danger/30 bg-danger/[0.04] text-danger rounded-xl border px-3 py-2 text-[12px]"
+          >
             {error}
           </p>
         )}
@@ -369,7 +380,10 @@ export function StaffStatusDialog({
         )}
 
         {error && (
-          <p role="alert" className="border-danger/30 bg-danger/[0.04] text-danger rounded-xl border px-3 py-2 text-[12px]">
+          <p
+            role="alert"
+            className="border-danger/30 bg-danger/[0.04] text-danger rounded-xl border px-3 py-2 text-[12px]"
+          >
             {error}
           </p>
         )}

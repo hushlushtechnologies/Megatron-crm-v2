@@ -25,16 +25,11 @@ import type { Money } from "@/src/lib/utils/report-money";
 */
 
 /** The date column a figure was filtered on, for the caption under it. */
-export type DateBasis =
-  | "created"
-  | "completed"
-  | "paid"
-  | "drive finished"
-  | "current";
+export type DateBasis = "created" | "completed" | "paid" | "drive finished" | "requested" | "current";
 
 export interface OverviewMetric {
   id: string;
-  label: string
+  label: string;
   /** What this counts, in one line. */
   definition: string;
   /** Which date put a record in this period. */
@@ -104,7 +99,7 @@ export const OVERVIEW_METRICS: readonly OverviewMetric[] = [
     id: "reservationsCreated",
     label: "Reservations taken",
     definition: "Reservation requests raised in the period.",
-    basis: "created",
+    basis: "requested",
     financial: false,
   },
 ];
@@ -122,4 +117,3 @@ export interface OverviewData {
   currency: string;
   rangeLabel: string;
 }
-

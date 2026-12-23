@@ -217,11 +217,13 @@ export const warrantyInspectionDefaults: WarrantyInspectionValues = {
 // Publishing
 
 export const publishingSchema = z.object({
+  // Optional: left blank, the server makes a unique one from the title.
   slug: z
     .string()
-    .min(3, "Slug is required")
+    .trim()
     .max(140)
-    .regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers, and hyphens only"),
+    .regex(/^[a-z0-9-]*$/, "Use lowercase letters, numbers, and hyphens only")
+    .refine((value) => value === "" || value.length >= 3, "Use at least 3 characters, or leave it blank"),
   featured: z.boolean(),
   new_arrival: z.boolean(),
   coming_soon: z.boolean(),

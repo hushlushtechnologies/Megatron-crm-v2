@@ -30,14 +30,7 @@ interface OfferCardProps {
  * everything is a card nobody can scan — the detail page is where the rest
  * lives.
  */
-export function OfferCard({
-  offer,
-  canPublish,
-  busy = false,
-  onPause,
-  onResume,
-  index = 0,
-}: OfferCardProps) {
+export function OfferCard({ offer, canPublish, busy = false, onPause, onResume, index = 0 }: OfferCardProps) {
   const { reduce, transition } = useMotion();
 
   const audience =
@@ -62,9 +55,7 @@ export function OfferCard({
               {offer.name}
             </Link>
 
-            {offer.reference && (
-              <p className="text-caption text-text-subtle mt-0.5">{offer.reference}</p>
-            )}
+            {offer.reference && <p className="text-caption text-text-subtle mt-0.5">{offer.reference}</p>}
           </div>
 
           <OfferStatusBadge status={offer.status} className="shrink-0" />
@@ -75,10 +66,7 @@ export function OfferCard({
         <div className="flex flex-wrap items-center gap-2">
           <OfferTypeBadge type={offer.promotionType} />
 
-          <DiscountBadge
-            discountType={offer.discountType}
-            discountValue={offer.discountValue}
-          />
+          <DiscountBadge discountType={offer.discountType} discountValue={offer.discountValue} />
         </div>
 
         {/* ---- Who it reaches ---- */}
@@ -90,11 +78,7 @@ export function OfferCard({
 
         {/* ---- When ---- */}
 
-        <CampaignTimeline
-          startsAt={offer.startsAt}
-          endsAt={offer.endsAt}
-          status={offer.status}
-        />
+        <CampaignTimeline startsAt={offer.startsAt} endsAt={offer.endsAt} status={offer.status} />
 
         {/* ---- Redemptions and actions ---- */}
 
@@ -102,10 +86,10 @@ export function OfferCard({
           <p className="text-caption text-text-muted flex items-center gap-1.5">
             <Ticket className="size-3.5" aria-hidden="true" />
             <span className="text-text-primary font-medium tabular-nums">
-              {offer.redemptionCount.toLocaleString()}
+              {offer.redemptionCount.toLocaleString("en-AE")}
             </span>
             {offer.maxRedemptions !== null && (
-              <span className="text-text-subtle">of {offer.maxRedemptions.toLocaleString()}</span>
+              <span className="text-text-subtle">of {offer.maxRedemptions.toLocaleString("en-AE")}</span>
             )}
             redeemed
           </p>

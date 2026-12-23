@@ -177,9 +177,7 @@ export async function applyPromotionToDealAction(input: {
     };
   }
 
-  const feeTypeIds = fees
-    .map((fee) => fee.fee_type_id)
-    .filter((id): id is string => Boolean(id));
+  const feeTypeIds = fees.map((fee) => fee.fee_type_id).filter((id): id is string => Boolean(id));
 
   /* ---- Re-evaluate, server-side ---- */
 
@@ -195,9 +193,7 @@ export async function applyPromotionToDealAction(input: {
     return { error: "The promotion couldn't be checked against this deal. Nothing was changed." };
   }
 
-  const chosen = evaluated.evaluation.eligible.find(
-    (offer) => offer.promotion.id === input.promotionId,
-  );
+  const chosen = evaluated.evaluation.eligible.find((offer) => offer.promotion.id === input.promotionId);
 
   if (!chosen) {
     /* Say why, using the engine's own reason rather than a generic refusal. */
@@ -375,9 +371,7 @@ export async function getDealOffersAction(input: {
     .eq("deal_id", input.dealId)
     .eq("status", "applied");
 
-  const alreadyApplied = ((appliedRows ?? []) as { promotion_id: string }[]).map(
-    (row) => row.promotion_id,
-  );
+  const alreadyApplied = ((appliedRows ?? []) as { promotion_id: string }[]).map((row) => row.promotion_id);
 
   const manualFils = toFils(deal.discount_amount === null ? null : String(deal.discount_amount)) ?? 0n;
 
@@ -524,15 +518,12 @@ export async function applyPointsToDealAction(input: {
 
   /* ---- 1. Reserve ---- */
 
-  const { data: reservationId, error: reserveError } = await supabase.rpc(
-    "reserve_loyalty_points",
-    {
-      p_customer_id: deal.customer_id,
-      p_deal_id: input.dealId,
-      p_points: input.points,
-      p_actor_id: start.userId,
-    },
-  );
+  const { data: reservationId, error: reserveError } = await supabase.rpc("reserve_loyalty_points", {
+    p_customer_id: deal.customer_id,
+    p_deal_id: input.dealId,
+    p_points: input.points,
+    p_actor_id: start.userId,
+  });
 
   if (reserveError) {
     console.error("applyPointsToDeal reserve error:", reserveError);
@@ -591,7 +582,7 @@ export async function applyPointsToDealAction(input: {
   /* ---- 2. Save, through the existing path ---- */
 
   const note =
-    `Loyalty points redeemed: ${input.points.toLocaleString()} points ` +
+    `Loyalty points redeemed: ${input.points.toLocaleString("en-AE")} points ` +
     `(${formatFils(pointsFils)})` +
     (manualFils > 0n ? `, on top of a manual discount of ${formatFils(manualFils)}` : "");
 
@@ -671,9 +662,7 @@ export interface DealPointsView {
   reason: string | null;
 }
 
-export async function getDealPointsAction(input: {
-  dealId: string;
-}): Promise<DealPointsView> {
+export async function getDealPointsAction(input: { dealId: string }): Promise<DealPointsView> {
   const empty: DealPointsView = {
     loyaltyEnabled: false,
     spendablePoints: null,
@@ -702,7 +691,9 @@ export async function getDealPointsAction(input: {
   const [settings, wallet, hold, redeemed] = await Promise.all([
     start.supabase
       .from("loyalty_settings")
-      .select("is_enabled, redeem_points_per_aed, min_redeem_points, max_redeem_points, max_redeem_bps_of_deal")
+      .select(
+        "is_enabled, redeem_points_per_aed, min_redeem_points, max_redeem_points, max_redeem_bps_of_deal",
+      )
       .eq("id", true)
       .maybeSingle(),
 

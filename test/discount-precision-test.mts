@@ -57,7 +57,7 @@ eq("7.5% accepted", accepts("percentage", 7.5), true);
 eq("12.35% accepted", accepts("percentage", 12.35), true);
 eq("3.33% accepted", accepts("percentage", 3.33), true);
 eq("0.01% accepted (one basis point)", accepts("percentage", 0.01), true);
-eq("100% accepted", accepts("percentage", 100), true);
+eq("99.99% accepted", accepts("percentage", 99.99), true);
 
 eq("12.345% REFUSED", accepts("percentage", 12.345), false);
 eq("7.555% REFUSED", accepts("percentage", 7.555), false);
@@ -72,8 +72,9 @@ eq("AED 999,999 accepted", accepts("fixed", 999999), true);
 eq("AED 5,000.50 REFUSED", accepts("fixed", 5000.5), false);
 eq("AED 0.99 REFUSED", accepts("fixed", 0.99), false);
 
-console.log("\n--- over 100% is still refused, for the right reason ---");
+console.log("\n--- 100% and over are refused: a campaign can't give the car away ---");
 
+eq("100% refused", accepts("percentage", 100), false);
 eq("101% refused", accepts("percentage", 101), false);
 
 console.log("\n--- the two calculations agree on what IS accepted ---");

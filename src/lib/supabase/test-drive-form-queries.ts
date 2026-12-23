@@ -119,7 +119,35 @@ async function getVehicleStatusNames(
   return names;
 }
 
-function toVehicleOption(row: RawVehicle, statusName: string | null): TestDriveVehicleOption {
+/**
+ * Which of these vehicles are still drafts (not published on the website).
+ * Like the status lookup, a failure here only hides the "draft" note.
+ */
+async function getDraftVehicleIds(supabase: SupabaseServerClient, ids: string[]): Promise<Set<string>> {
+  const drafts = new Set<string>();
+  if (ids.length === 0) return drafts;
+
+  const { data, error } = await supabase
+    .from("cars")
+    .select("id, publishing:publishing_status_id(slug)")
+    .in("id", ids);
+
+  if (error) {
+    console.error("getDraftVehicleIds error:", error);
+    return drafts;
+  }
+
+  ((data ?? []) as unknown as { id: string; publishing: { slug: string } | null }[]).forEach((row) => {
+    if (row.publishing?.slug === "draft") drafts.add(row.id);
+  });
+  return drafts;
+}
+
+function toVehicleOption(
+  row: RawVehicle,
+  statusName: string | null,
+  isDraft = false,
+): TestDriveVehicleOption {
   return {
     id: row.id,
     display_title: row.display_title,
@@ -129,6 +157,7 @@ function toVehicleOption(row: RawVehicle, statusName: string | null): TestDriveV
     location_name: row.location?.name ?? null,
     status_name: statusName,
     is_sold: !!statusName && /sold/i.test(statusName),
+    is_draft: isDraft,
   };
 }
 
@@ -160,12 +189,16 @@ export async function searchVehicles(query: string): Promise<SearchResult<TestDr
   }
 
   const rows = (data ?? []) as unknown as RawVehicle[];
-  const statuses = await getVehicleStatusNames(
-    supabase,
-    rows.map((r) => r.id),
-  );
+  const ids = rows.map((r) => r.id);
+  const [statuses, drafts] = await Promise.all([
+    getVehicleStatusNames(supabase, ids),
+    getDraftVehicleIds(supabase, ids),
+  ]);
 
-  return { results: rows.map((r) => toVehicleOption(r, statuses.get(r.id) ?? null)), failed: false };
+  return {
+    results: rows.map((r) => toVehicleOption(r, statuses.get(r.id) ?? null, drafts.has(r.id))),
+    failed: false,
+  };
 }
 
 export async function getVehicleById(id: string): Promise<TestDriveVehicleOption | null> {
@@ -183,8 +216,11 @@ export async function getVehicleById(id: string): Promise<TestDriveVehicleOption
   if (!data) return null;
 
   const row = data as unknown as RawVehicle;
-  const statuses = await getVehicleStatusNames(supabase, [row.id]);
-  return toVehicleOption(row, statuses.get(row.id) ?? null);
+  const [statuses, drafts] = await Promise.all([
+    getVehicleStatusNames(supabase, [row.id]),
+    getDraftVehicleIds(supabase, [row.id]),
+  ]);
+  return toVehicleOption(row, statuses.get(row.id) ?? null, drafts.has(row.id));
 }
 
 // --- Leads ---

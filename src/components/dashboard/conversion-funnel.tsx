@@ -153,7 +153,7 @@ export function ConversionFunnel({ data: conversion }: { data: ConversionCounts 
             </p>
 
             <p className="text-text-primary mt-1 text-[18px] font-semibold tabular-nums">
-              {totalLeads.toLocaleString()}
+              {totalLeads.toLocaleString("en-AE")}
             </p>
           </div>
 
@@ -163,7 +163,7 @@ export function ConversionFunnel({ data: conversion }: { data: ConversionCounts 
             <p className="text-text-subtle text-[9px] font-semibold tracking-[0.12em] uppercase">Converted</p>
 
             <p className="text-success mt-1 text-[18px] font-semibold tabular-nums">
-              {sold.toLocaleString()}
+              {sold.toLocaleString("en-AE")}
             </p>
           </div>
 
@@ -268,7 +268,7 @@ export function ConversionFunnel({ data: conversion }: { data: ConversionCounts 
 
                           <div className="shrink-0 text-right">
                             <p className="text-text-primary text-[17px] leading-none font-semibold tabular-nums">
-                              {value.toLocaleString()}
+                              {value.toLocaleString("en-AE")}
                             </p>
 
                             <p className="text-text-subtle mt-1 text-[9px]">records</p>
@@ -324,7 +324,7 @@ export function ConversionFunnel({ data: conversion }: { data: ConversionCounts 
                             <TrendingDown className="text-danger size-3" />
 
                             <span className="text-text-subtle text-[9px] tabular-nums">
-                              {stageDrop.toLocaleString()} drop-off
+                              {stageDrop.toLocaleString("en-AE")} drop-off
                             </span>
 
                             <span className="text-danger text-[9px] font-medium tabular-nums">
@@ -352,13 +352,13 @@ export function ConversionFunnel({ data: conversion }: { data: ConversionCounts 
             <span className="bg-success size-1.5 rounded-full shadow-[0_0_7px_rgba(50,183,105,0.6)]" />
 
             <span className="text-success text-[10px] font-medium tabular-nums">
-              {sold.toLocaleString()} sales
+              {sold.toLocaleString("en-AE")} sales
             </span>
 
             <span className="text-text-subtle text-[10px]">from</span>
 
             <span className="text-text-primary text-[10px] font-medium tabular-nums">
-              {totalLeads.toLocaleString()} leads
+              {totalLeads.toLocaleString("en-AE")} leads
             </span>
           </div>
         </div>

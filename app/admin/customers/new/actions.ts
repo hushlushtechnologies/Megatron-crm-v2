@@ -56,7 +56,7 @@ export async function createCustomer(values: AddCustomerValues, tagIds: string[]
       user_id: userId,
       first_name: parsed.data.first_name,
       last_name: parsed.data.last_name,
-      email: parsed.data.email,
+      email: parsed.data.email || null,
       phone,
       alternative_phone: parsed.data.alternative_phone || null,
       location_id: parsed.data.location_id || null,

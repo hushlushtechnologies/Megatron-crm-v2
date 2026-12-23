@@ -5,7 +5,7 @@ export interface CustomerProfile {
   first_name: string;
   last_name: string;
   full_name: string;
-  email: string;
+  email: string | null;
   phone: string;
   alternative_phone: string | null;
   location_id: string | null;

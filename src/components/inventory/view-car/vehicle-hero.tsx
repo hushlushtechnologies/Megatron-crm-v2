@@ -48,7 +48,7 @@ interface VehicleHeroProps {
 }
 
 function formatAED(value: number | null) {
-  return value === null ? "Price on request" : `AED ${value.toLocaleString()}`;
+  return value === null ? "Price on request" : `AED ${value.toLocaleString("en-AE")}`;
 }
 
 export function VehicleHero({

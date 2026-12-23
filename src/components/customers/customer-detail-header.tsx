@@ -189,10 +189,12 @@ export function CustomerDetailHeader({
             </div>
 
             <div className="text-caption text-text-muted mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="flex items-center gap-1">
-                <Mail className="size-3.5" aria-hidden="true" />
-                {customer.email}
-              </span>
+              {customer.email && (
+                <span className="flex items-center gap-1">
+                  <Mail className="size-3.5" aria-hidden="true" />
+                  {customer.email}
+                </span>
+              )}
               <span className="flex items-center gap-1">
                 <Phone className="size-3.5" aria-hidden="true" />
                 {customer.phone}

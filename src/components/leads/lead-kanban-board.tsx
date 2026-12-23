@@ -256,7 +256,8 @@ export function LeadKanbanBoard({
           <div>
             <h2 className="text-text-primary text-sm font-semibold">Pipeline board</h2>
             <p className="text-text-muted text-[11px]">
-              {totalOpen.toLocaleString()} open leads · {loadedOpen.toLocaleString()} currently loaded
+              {totalOpen.toLocaleString("en-AE")} open leads · {loadedOpen.toLocaleString("en-AE")} currently
+              loaded
             </p>
           </div>
         </div>
@@ -318,7 +319,7 @@ export function LeadKanbanBoard({
                 footer={
                   total > items.length ? (
                     <p className="text-text-subtle text-[11px]">
-                      Showing {items.length} of {total.toLocaleString()} · See Table view for more
+                      Showing {items.length} of {total.toLocaleString("en-AE")} · See Table view for more
                     </p>
                   ) : undefined
                 }

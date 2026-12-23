@@ -5,7 +5,6 @@ import { dubaiToIso } from "@/src/lib/utils/format-date";
 
 import { createClient } from "@/src/lib/supabase/server";
 
-
 import { getLeadFollowUps } from "@/src/lib/supabase/lead-follow-up-queries";
 
 import type { FollowUpType, LeadFollowUp } from "@/src/lib/types/lead";
@@ -412,7 +411,7 @@ export async function rescheduleFollowUp(
   await logFollowUpActivity(
     leadId,
     "follow_up_rescheduled",
-    `Follow-up rescheduled: ${original.type} moved to ${new Date(combineDateTime(newDate, newTime)).toLocaleDateString()}`,
+    `Follow-up rescheduled: ${original.type} moved to ${new Date(combineDateTime(newDate, newTime)).toLocaleDateString("en-AE", { timeZone: "Asia/Dubai" })}`,
     user?.id ?? null,
   );
 

@@ -27,7 +27,13 @@ import { InviteStaffDialog } from "@/src/components/users/invite-staff-dialog";
 import { PendingInvitations } from "@/src/components/users/pending-invitations";
 import type { PendingInvitation } from "@/src/lib/supabase/staff-invitation-queries";
 
-import { STAFF_STATUSES, STAFF_STATUS_DISPLAY, type StaffMember, type StaffPermissions, type StaffRoleOption } from "@/src/lib/types/staff";
+import {
+  STAFF_STATUSES,
+  STAFF_STATUS_DISPLAY,
+  type StaffMember,
+  type StaffPermissions,
+  type StaffRoleOption,
+} from "@/src/lib/types/staff";
 import {
   countActiveStaffFilters,
   DEFAULT_STAFF_SORT,
@@ -162,7 +168,9 @@ export function UsersClient({
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-text-primary text-[19px] leading-6 font-semibold tracking-[-0.02em]">Staff &amp; Users</h1>
+          <h1 className="text-text-primary text-[19px] leading-6 font-semibold tracking-[-0.02em]">
+            Staff &amp; Users
+          </h1>
           <p className="text-text-muted mt-1 text-[13px]">
             Everyone with an account, what they can do, and whether they can sign in.
           </p>
@@ -216,14 +224,9 @@ export function UsersClient({
         <div className="border-border bg-card-hover/40 flex items-start gap-3 rounded-2xl border px-4 py-3">
           <Info className="text-text-muted mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <div className="min-w-0">
-            <p className="text-text-primary text-[13px] font-semibold">
-              You are seeing this page because you hold the protected role
-            </p>
+            <p className="text-text-primary text-[13px] font-semibold">Only Super Admins can see this page</p>
             <p className="text-text-muted mt-0.5 text-[12px]">
-              Nobody has been granted <code className="text-text-primary">users.view</code> yet, so access falls back
-              to Super Admin. Uncomment the grants in{" "}
-              <code className="text-text-primary">sql/18-sprint-11-staff-permission-keys.sql</code> to decide who else
-              should see it.
+              No other role has been given access to staff management yet.
             </p>
           </div>
         </div>
@@ -321,7 +324,9 @@ export function UsersClient({
             <TableCustomizer
               columns={[...STAFF_COLUMN_OPTIONS]}
               visibility={visibility}
-              onVisibilityChange={(id, isVisible) => setVisibility((current) => ({ ...current, [id]: isVisible }))}
+              onVisibilityChange={(id, isVisible) =>
+                setVisibility((current) => ({ ...current, [id]: isVisible }))
+              }
               onReset={() => setVisibility(STAFF_DEFAULT_VISIBILITY)}
             />
           </div>

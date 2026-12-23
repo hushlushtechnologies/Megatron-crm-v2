@@ -83,11 +83,19 @@ interface DataTableProps<TData> {
    PINNED COLUMN STYLES
 ========================================================= */
 
-function getPinnedColumnStyles<TData>(column: Column<TData, unknown>): CSSProperties {
+/*
+ * The grow column takes whatever width the screen has beyond the columns'
+ * own sizes, so a wide screen shows a full-width table instead of a block of
+ * empty space on the right. It never shrinks below its own size.
+ */
+function getPinnedColumnStyles<TData>(
+  column: Column<TData, unknown>,
+  growColumnId?: string | null,
+): CSSProperties {
   const pinned = column.getIsPinned();
 
   if (!pinned) {
-    return { width: column.getSize() };
+    return column.id === growColumnId ? { minWidth: column.getSize() } : { width: column.getSize() };
   }
 
   const isLeftBoundary = pinned === "left" && column.getIsLastColumn("left");
@@ -271,6 +279,12 @@ function DataTableContent<TData>({
     ? visibleColumns.reduce((total, column) => total + column.getSize(), 0)
     : table.getTotalSize();
 
+  /* The first ordinary column (not pinned, not the checkbox or the menu). */
+  const growColumnId =
+    visibleColumns.find(
+      (column) => !column.getIsPinned() && column.id !== "select" && column.id !== "actions",
+    )?.id ?? null;
+
   /* =======================================================
      SCROLL CONTROLS KEY
   ======================================================= */
@@ -373,14 +387,19 @@ function DataTableContent<TData>({
               hasPinnedColumns ? "table-fixed border-separate border-spacing-0" : "border-collapse",
             )}
             style={{
-              width: tableWidth,
+              /* Fill the card, but never squeeze columns below their sizes (it scrolls instead). */
+              width: "100%",
+              minWidth: tableWidth,
             }}
           >
             {/* Fixed table layout keeps actual widths and sticky offsets in sync. */}
             {hasPinnedColumns && (
               <colgroup>
                 {visibleColumns.map((column) => (
-                  <col key={column.id} style={{ width: column.getSize() }} />
+                  <col
+                    key={column.id}
+                    style={column.id === growColumnId ? undefined : { width: column.getSize() }}
+                  />
                 ))}
               </colgroup>
             )}
@@ -400,6 +419,7 @@ function DataTableContent<TData>({
                         draggable={!!onColumnOrderChange && draggableIds.includes(header.column.id)}
                         enableColumnResizing={enableColumnResizing}
                         hasPinnedColumns={hasPinnedColumns}
+                        grow={header.column.id === growColumnId}
                       />
                     ))}
                   </tr>
@@ -423,7 +443,7 @@ function DataTableContent<TData>({
                       {visibleColumns.map((column) => (
                         <td
                           key={column.id}
-                          style={getPinnedColumnStyles(column)}
+                          style={getPinnedColumnStyles(column, growColumnId)}
                           className={cn(
                             "px-4 py-3",
                             hasPinnedColumns && "border-border border-b group-last/data-row:border-b-0",
@@ -448,7 +468,7 @@ function DataTableContent<TData>({
                         <td
                           key={cell.id}
                           style={{
-                            ...getPinnedColumnStyles(cell.column),
+                            ...getPinnedColumnStyles(cell.column, growColumnId),
                             backgroundColor:
                               cell.column.getIsPinned() && row.getIsSelected()
                                 ? "color-mix(in srgb, var(--color-card) 95%, var(--color-primary) 5%)"
@@ -490,11 +510,14 @@ function DraggableHeader<TData>({
   draggable,
   enableColumnResizing,
   hasPinnedColumns,
+  grow = false,
 }: {
   header: Header<TData, unknown>;
   draggable: boolean;
   enableColumnResizing: boolean;
   hasPinnedColumns: boolean;
+  /** This column takes the spare width. */
+  grow?: boolean;
 }) {
   const pinned = header.column.getIsPinned();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
@@ -503,8 +526,8 @@ function DraggableHeader<TData>({
   });
 
   const style: CSSProperties = {
-    ...getPinnedColumnStyles(header.column),
-    width: header.getSize(),
+    ...getPinnedColumnStyles(header.column, grow ? header.column.id : null),
+    width: grow ? undefined : header.getSize(),
     transform: pinned ? undefined : CSS.Translate.toString(transform),
     transition: pinned ? undefined : transition,
     opacity: isDragging ? 0.6 : 1,

@@ -84,6 +84,11 @@ function VehicleRow({ vehicle }: { vehicle: TestDriveVehicleOption }) {
         {vehicle.location_name ? ` · ${vehicle.location_name}` : ""}
         {vehicle.status_name ? ` · ${vehicle.status_name}` : ""}
       </p>
+      {vehicle.is_draft && (
+        <p className="truncate text-[0.7rem] leading-[1.4] font-medium text-amber-500">
+          Draft — not on the website yet
+        </p>
+      )}
     </div>
   );
 }
@@ -125,7 +130,23 @@ export function AddReservationForm({
   const [skipWarning, setSkipWarning] = useState(false);
   const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
 
-  const touch = () => setDirty(true);
+  /*
+   * Any edit marks the form dirty and clears the message from the last save
+   * attempt, which may no longer apply (a different car, or request instead
+   * of hold). The error under each field the edit touches goes too.
+   */
+  const touch = (...fields: string[]) => {
+    setDirty(true);
+    setSubmitError(null);
+    if (fields.length > 0) {
+      setErrors((current) => {
+        if (!fields.some((field) => field in current)) return current;
+        const next = { ...current };
+        for (const field of fields) delete next[field];
+        return next;
+      });
+    }
+  };
   const customerId = customer?.id ?? "";
   const carId = vehicle?.id ?? "";
 
@@ -329,7 +350,7 @@ export function AddReservationForm({
               onChange={(next) => {
                 setCustomer(next);
                 setLeadId(null);
-                touch();
+                touch("customerId", "leadId");
               }}
               search={searchReservationCustomersAction}
               renderOption={(item) => <CustomerRow customer={item} />}
@@ -368,7 +389,7 @@ export function AddReservationForm({
                 ) {
                   setLocationId(next.location_id);
                 }
-                touch();
+                touch("carId");
               }}
               search={searchReservationVehiclesAction}
               renderOption={(item) => <VehicleRow vehicle={item} />}
@@ -420,7 +441,7 @@ export function AddReservationForm({
             leadId={leadId}
             onChange={(next) => {
               setLeadId(next);
-              touch();
+              touch("leadId");
             }}
             error={errors.leadId}
           />
@@ -443,7 +464,7 @@ export function AddReservationForm({
                   disabled={!canConfirm}
                   onChange={() => {
                     setMode("confirm");
-                    touch();
+                    touch("days", "waiveReason");
                   }}
                   className="accent-primary mt-1 size-4"
                 />
@@ -466,7 +487,7 @@ export function AddReservationForm({
                   checked={mode === "request"}
                   onChange={() => {
                     setMode("request");
-                    touch();
+                    touch("days", "waiveReason");
                   }}
                   className="accent-primary mt-1 size-4"
                 />
@@ -490,7 +511,7 @@ export function AddReservationForm({
                   value={days}
                   onChange={(event) => {
                     setDays(event.target.value);
-                    touch();
+                    touch("days");
                   }}
                 />
                 {errors.days && (
@@ -515,7 +536,7 @@ export function AddReservationForm({
                     value={waiveReason}
                     onChange={(event) => {
                       setWaiveReason(event.target.value);
-                      touch();
+                      touch("waiveReason");
                     }}
                     error={errors.waiveReason}
                   />
@@ -547,7 +568,7 @@ export function AddReservationForm({
                 value={locationId}
                 onChange={(event) => {
                   setLocationId(event.target.value);
-                  touch();
+                  touch("locationId");
                 }}
               />
               {errors.locationId && (
@@ -606,7 +627,7 @@ export function AddReservationForm({
               value={notes}
               onChange={(event) => {
                 setNotes(event.target.value);
-                touch();
+                touch("notes");
               }}
               error={errors.notes}
             />

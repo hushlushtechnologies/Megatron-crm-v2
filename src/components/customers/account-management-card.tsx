@@ -67,14 +67,14 @@ export function AccountManagementCard({ customer, authStatus }: AccountManagemen
       </div>
 
       <div className="border-border flex flex-wrap gap-2 border-t pt-4">
-        {customer.account_status === "No Account" && (
+        {customer.account_status === "No Account" && customer.email && (
           <Button
             variant="secondary"
             size="sm"
             leftIcon={<Mail className="size-3.5" />}
             isLoading={isPending}
             onClick={() =>
-              run(() => sendAccountSetupEmail(customer.id, customer.email), "Account setup email sent")
+              run(() => sendAccountSetupEmail(customer.id, customer.email ?? ""), "Account setup email sent")
             }
           >
             Send Account Setup Email
@@ -88,7 +88,7 @@ export function AccountManagementCard({ customer, authStatus }: AccountManagemen
             leftIcon={<KeyRound className="size-3.5" />}
             isLoading={isPending}
             onClick={() =>
-              run(() => sendPasswordReset(customer.id, customer.email), "Password reset email sent")
+              run(() => sendPasswordReset(customer.id, customer.email ?? ""), "Password reset email sent")
             }
           >
             Send Password Reset

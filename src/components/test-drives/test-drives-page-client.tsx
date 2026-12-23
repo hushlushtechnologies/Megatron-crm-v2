@@ -184,6 +184,7 @@ export function TestDrivesPageClient({
             value={m.total.value}
             icon={<ClipboardList />}
             change={m.total.change}
+            changeIsPercentage={false}
             trend={m.total.trend}
           />
           <MetricCard
@@ -191,6 +192,7 @@ export function TestDrivesPageClient({
             value={m.pending.value}
             icon={<Clock />}
             change={m.pending.change}
+            changeIsPercentage={false}
             changeTone="neutral"
             trend={m.pending.trend}
           />
@@ -199,6 +201,7 @@ export function TestDrivesPageClient({
             value={m.approved.value}
             icon={<CheckCircle2 />}
             change={m.approved.change}
+            changeIsPercentage={false}
             changeTone="neutral"
             trend={m.approved.trend}
           />
@@ -207,6 +210,7 @@ export function TestDrivesPageClient({
             value={m.today.value}
             icon={<CalendarDays />}
             change={m.today.change}
+            changeIsPercentage={false}
             changeTone="neutral"
             trend={m.today.trend}
           />
@@ -215,6 +219,7 @@ export function TestDrivesPageClient({
             value={m.completed.value}
             icon={<BadgeCheck />}
             change={m.completed.change}
+            changeIsPercentage={false}
             changeTone="neutral"
             trend={m.completed.trend}
           />
@@ -223,6 +228,7 @@ export function TestDrivesPageClient({
             value={m.cancelled.value}
             icon={<Ban />}
             change={m.cancelled.change}
+            changeIsPercentage={false}
             changeTone="neutral"
             trend={m.cancelled.trend}
           />
@@ -245,7 +251,7 @@ export function TestDrivesPageClient({
               size="sm"
               onClick={() => setView("table")}
             >
-              <TableIcon className="size-4" />
+              <TableIcon className="size-4" aria-hidden="true" />
             </IconButton>
           </Tooltip>
           <Tooltip content="Calendar view: appointments by day, week or month">
@@ -256,7 +262,7 @@ export function TestDrivesPageClient({
               size="sm"
               onClick={() => setView("calendar")}
             >
-              <Calendar className="size-4" />
+              <Calendar className="size-4" aria-hidden="true" />
             </IconButton>
           </Tooltip>
         </div>

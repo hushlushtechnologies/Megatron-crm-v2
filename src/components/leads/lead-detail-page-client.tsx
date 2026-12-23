@@ -85,9 +85,8 @@ export function LeadDetailPageClient({
 
   const leadIsOpen = lead.stage.stage_type === "open";
 
-  // Only Create Test Drive is live. It opens the booking form for this lead's customer and vehicle.
   /*
-   * Test Drive and Sales are both live now. Every other action in the Next
+   * Test Drive, Reservation and Sales are live. Every other action in the Next
    * Steps card stays locked until its module exists.
    *
    * The sales action is registered under several keys because the card is
@@ -109,6 +108,12 @@ export function LeadDetailPageClient({
       : !leadIsOpen
         ? { disabledReason: "This lead is closed." }
         : { href: `/admin/test-drives/new?leadId=${lead.id}` },
+    // Reservations are built too: the form takes ?leadId= and fills in the customer, vehicle and lead.
+    reservation: !salesPermissions.reservationsRequest
+      ? { disabledReason: "You don't have permission to request reservations." }
+      : !leadIsOpen
+        ? { disabledReason: "This lead is closed." }
+        : { href: `/admin/reservations/new?leadId=${lead.id}` },
     sale: createDealAction,
     sales: createDealAction,
     deal: createDealAction,

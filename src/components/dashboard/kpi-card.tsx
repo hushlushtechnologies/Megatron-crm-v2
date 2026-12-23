@@ -237,7 +237,7 @@ export function KpiCard({
                 <p className="text-text-primary mt-2 truncate text-[30px] leading-none font-semibold tracking-[-0.035em] tabular-nums xl:text-[32px]">
                   {prefix && <span className="text-text-muted mr-1 text-[20px] font-medium">{prefix}</span>}
 
-                  {Math.round(animatedValue).toLocaleString()}
+                  {Math.round(animatedValue).toLocaleString("en-AE")}
                 </p>
               )}
             </div>
@@ -291,25 +291,25 @@ export function KpiCard({
             ) : (
               <>
                 <span
-              className={cn(
-                [
-                  "inline-flex",
-                  "items-center",
-                  "gap-1",
-                  "rounded-full",
-                  "border",
-                  "px-2",
-                  "py-1",
-                  "text-[11px]",
-                  "font-semibold",
-                  "tabular-nums",
-                ],
+                  className={cn(
+                    [
+                      "inline-flex",
+                      "items-center",
+                      "gap-1",
+                      "rounded-full",
+                      "border",
+                      "px-2",
+                      "py-1",
+                      "text-[11px]",
+                      "font-semibold",
+                      "tabular-nums",
+                    ],
 
-                isPositive
-                  ? ["border-success/15", "bg-success/8", "text-success"]
-                  : ["border-danger/15", "bg-danger/8", "text-danger"],
-              )}
-            >
+                    isPositive
+                      ? ["border-success/15", "bg-success/8", "text-success"]
+                      : ["border-danger/15", "bg-danger/8", "text-danger"],
+                  )}
+                >
                   {isPositive ? (
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   ) : (
@@ -318,7 +318,7 @@ export function KpiCard({
                   {/* The % appears only when the figure is one. */}
                   {changeKind === "percent"
                     ? `${Math.abs(change)}%`
-                    : Math.abs(change).toLocaleString()}
+                    : Math.abs(change).toLocaleString("en-AE")}
                 </span>
 
                 <span className="text-text-subtle truncate text-[11px]">

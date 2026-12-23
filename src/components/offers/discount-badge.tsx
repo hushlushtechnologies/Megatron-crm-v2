@@ -21,12 +21,7 @@ interface DiscountBadgeProps {
  * comes to. "7.5%" and "AED 90,000 off this car" are different pieces of
  * information and a salesperson needs the second one.
  */
-export function DiscountBadge({
-  discountType,
-  discountValue,
-  resolvedFils,
-  className,
-}: DiscountBadgeProps) {
+export function DiscountBadge({ discountType, discountValue, resolvedFils, className }: DiscountBadgeProps) {
   const rule =
     discountType === "percentage"
       ? `${discountValue}%`
@@ -43,7 +38,6 @@ export function DiscountBadge({
     >
       <Icon className="size-3" aria-hidden="true" />
       {rule} off
-
       {/* Only worth saying when it differs from the rule above. */}
       {discountType === "percentage" && resolvedFils !== null && resolvedFils !== undefined && (
         <span className="text-text-muted font-normal">= {formatFils(resolvedFils)}</span>

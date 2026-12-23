@@ -136,13 +136,13 @@ const FILTER_LABEL_MAP: Record<
 
   yearMax: (value) => `Year ≤ ${value}`,
 
-  priceMin: (value) => `Price ≥ AED ${Number(value).toLocaleString()}`,
+  priceMin: (value) => `Price ≥ AED ${Number(value).toLocaleString("en-AE")}`,
 
-  priceMax: (value) => `Price ≤ AED ${Number(value).toLocaleString()}`,
+  priceMax: (value) => `Price ≤ AED ${Number(value).toLocaleString("en-AE")}`,
 
-  mileageMin: (value) => `Mileage ≥ ${Number(value).toLocaleString()} km`,
+  mileageMin: (value) => `Mileage ≥ ${Number(value).toLocaleString("en-AE")} km`,
 
-  mileageMax: (value) => `Mileage ≤ ${Number(value).toLocaleString()} km`,
+  mileageMax: (value) => `Mileage ≤ ${Number(value).toLocaleString("en-AE")} km`,
 
   warranty: () => "Warranty Available",
 
@@ -410,7 +410,7 @@ export function InventoryToolbar({ resultCount, filterLookups }: InventoryToolba
 
               <span className="text-text-subtle text-[10px] whitespace-nowrap">
                 <strong className="text-text-primary font-semibold tabular-nums">
-                  {resultCount.toLocaleString()}
+                  {resultCount.toLocaleString("en-AE")}
                 </strong>{" "}
                 {resultCount === 1 ? "vehicle" : "vehicles"}
               </span>

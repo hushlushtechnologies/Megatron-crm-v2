@@ -9,7 +9,7 @@ import { MoneyInput } from "@/src/components/sales/form/money-input";
 
 import { useMotion } from "@/src/hooks/use-motion";
 
-import { formatBasisPoints } from "@/src/lib/utils/sales-deal-form";
+import { formatBasisPoints, percentFarAboveListed } from "@/src/lib/utils/sales-deal-form";
 
 import { filsToDecimalString, formatFils } from "@/src/lib/utils/sales-money";
 
@@ -215,6 +215,19 @@ export function DealPricingSection({
           the listed price.
         </p>
       )}
+
+      {(() => {
+        const farAbove = percentFarAboveListed(pricing.proposedFils, listedFils);
+        return farAbove === null ? null : (
+          <p
+            className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-500"
+            role="alert"
+          >
+            This price is {farAbove.toLocaleString("en-AE")}% above the listed price. Check it isn&apos;t a
+            typing mistake, such as an extra zero, before saving.
+          </p>
+        );
+      })()}
 
       {/* ===================================================
           DISCOUNT METER

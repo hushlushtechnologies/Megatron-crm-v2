@@ -33,16 +33,92 @@ interface AddCarFormProps {
 
 type SaveKind = "draft" | "publish" | "changes";
 const SECTION_FIELDS: Record<string, readonly (keyof AddCarDraftValues)[]> = {
-  "basic-information": ["display_title", "brand_id", "model_id", "variant_id", "variant_text", "manufacturing_year", "stock_id", "vin", "location_id", "collection_id", "availability_status_id", "car_condition", "car_condition_description", "regional_spec", "registration_number", "show_registration_number"],
-  specifications: ["mileage_km", "fuel_type_id", "transmission_id", "drive_type_id", "body_type_id", "engine", "engine_capacity_cc", "cylinders", "horsepower", "torque_nm", "doors", "seats", "number_of_keys", "total_units", "available_units"],
-  "exterior-interior": ["exterior_color_name", "exterior_color_hex", "paint_finish_id", "interior_color_name", "interior_color_hex", "interior_material"],
-  "pricing-promotion": ["regular_price", "finance_available", "reservation_available", "reservation_token_override", "promotion_id", "trade_in_available"],
-  "warranty-inspection": ["warranty_available", "warranty_type_id", "warranty_provider", "warranty_start_date", "warranty_expiry_date", "warranty_mileage_limit", "warranty_notes", "megatron_certified", "inspection_status", "inspection_date", "inspection_score", "inspection_notes"],
+  "basic-information": [
+    "display_title",
+    "brand_id",
+    "model_id",
+    "variant_id",
+    "variant_text",
+    "manufacturing_year",
+    "stock_id",
+    "vin",
+    "location_id",
+    "collection_id",
+    "availability_status_id",
+    "car_condition",
+    "car_condition_description",
+    "regional_spec",
+    "registration_number",
+    "show_registration_number",
+  ],
+  specifications: [
+    "mileage_km",
+    "fuel_type_id",
+    "transmission_id",
+    "drive_type_id",
+    "body_type_id",
+    "engine",
+    "engine_capacity_cc",
+    "cylinders",
+    "horsepower",
+    "torque_nm",
+    "doors",
+    "seats",
+    "number_of_keys",
+    "total_units",
+    "available_units",
+  ],
+  "exterior-interior": [
+    "exterior_color_name",
+    "exterior_color_hex",
+    "paint_finish_id",
+    "interior_color_name",
+    "interior_color_hex",
+    "interior_material",
+  ],
+  "pricing-promotion": [
+    "regular_price",
+    "finance_available",
+    "reservation_available",
+    "reservation_token_override",
+    "promotion_id",
+    "trade_in_available",
+  ],
+  "warranty-inspection": [
+    "warranty_available",
+    "warranty_type_id",
+    "warranty_provider",
+    "warranty_start_date",
+    "warranty_expiry_date",
+    "warranty_mileage_limit",
+    "warranty_notes",
+    "megatron_certified",
+    "inspection_status",
+    "inspection_date",
+    "inspection_score",
+    "inspection_notes",
+  ],
   media: [],
-  publishing: ["slug", "featured", "new_arrival", "coming_soon", "show_on_homepage", "publish_date", "seo_title", "seo_description"],
+  publishing: [
+    "slug",
+    "featured",
+    "new_arrival",
+    "coming_soon",
+    "show_on_homepage",
+    "publish_date",
+    "seo_title",
+    "seo_description",
+  ],
 };
 
-export function AddCarForm({ mode = "create", carId: initialCarId, isPublished = false, initialValues, initialLookups, initialMedia }: AddCarFormProps) {
+export function AddCarForm({
+  mode = "create",
+  carId: initialCarId,
+  isPublished = false,
+  initialValues,
+  initialLookups,
+  initialMedia,
+}: AddCarFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [carId, setCarId] = useState(initialCarId);
@@ -60,17 +136,30 @@ export function AddCarForm({ mode = "create", carId: initialCarId, isPublished =
     defaultValues: { ...addCarDraftDefaults, ...initialValues },
     shouldFocusError: false,
   });
-  const { control, formState: { isDirty, errors, isSubmitting }, reset, handleSubmit } = methods;
+  const {
+    control,
+    formState: { isDirty, errors, isSubmitting },
+    reset,
+    handleSubmit,
+    setError: setFieldError,
+  } = methods;
   useUnsavedChangesWarning(isDirty);
 
-  const [title, stockId, price, brandId, modelId, locationId] = useWatch({ control, name: ["display_title", "stock_id", "regular_price", "brand_id", "model_id", "location_id"] });
+  const [title, stockId, price, brandId, modelId, locationId] = useWatch({
+    control,
+    name: ["display_title", "stock_id", "regular_price", "brand_id", "model_id", "location_id"],
+  });
   const imageCount = media.filter((item) => item.media_type === "image").length;
   const numericPrice = Number(price);
-  const priceLabel = numericPrice > 0 && Number.isFinite(numericPrice) ? `AED ${numericPrice.toLocaleString("en-AE", { maximumFractionDigits: 2 })}` : "Not set";
+  const priceLabel =
+    numericPrice > 0 && Number.isFinite(numericPrice)
+      ? `AED ${numericPrice.toLocaleString("en-AE", { maximumFractionDigits: 2 })}`
+      : "Not set";
   const sections = ADD_CAR_SECTIONS.filter((section) => section.isBuilt).map((section) => ({
     id: section.id,
     label: section.label,
-    invalid: SECTION_FIELDS[section.id]?.some((field) => Boolean(errors[field])) ||
+    invalid:
+      SECTION_FIELDS[section.id]?.some((field) => Boolean(errors[field])) ||
       (section.id === "media" && blockers.some((message) => /image/i.test(message))) ||
       (section.id === "pricing-promotion" && blockers.some((message) => /price/i.test(message))),
   }));
@@ -101,6 +190,28 @@ export function AddCarForm({ mode = "create", carId: initialCarId, isPublished =
     }
   }
 
+  /*
+   * A duplicate Stock ID, VIN or slug is only found by the database, after the
+   * form has passed its own checks. Put the message on the field itself and
+   * take the person there, instead of leaving it in the banner at the top.
+   */
+  function showConflictOnField(message: string) {
+    const field: keyof AddCarDraftValues | null = /stock id/i.test(message)
+      ? "stock_id"
+      : /\bvin\b/i.test(message)
+        ? "vin"
+        : /slug/i.test(message)
+          ? "slug"
+          : null;
+    if (!field) return;
+    setFieldError(field, { type: "server", message }, { shouldFocus: false });
+    requestAnimationFrame(() => {
+      const input = document.querySelector<HTMLElement>(`[name="${field}"]`);
+      input?.scrollIntoView({ block: "center" });
+      input?.focus({ preventScroll: true });
+    });
+  }
+
   // This function is called only by actual button/submit events.
   // Keep handleSubmit and ref access out of the render phase.
   async function save(kind: SaveKind) {
@@ -116,11 +227,7 @@ export function AddCarForm({ mode = "create", carId: initialCarId, isPublished =
     try {
       await handleSubmit(async (values) => {
         setSaving(kind);
-        const result = await saveCarRecord(
-          carId,
-          values,
-          kind === "publish" ? { publish: true } : {},
-        );
+        const result = await saveCarRecord(carId, values, kind === "publish" ? { publish: true } : {});
 
         if (result.blockers.length > 0) {
           setBlockers(result.blockers);
@@ -129,9 +236,11 @@ export function AddCarForm({ mode = "create", carId: initialCarId, isPublished =
           return;
         }
         if (result.error || !result.carId) {
-          const message = result.error ?? "The saved vehicle ID could not be resolved. Check Inventory before retrying.";
+          const message =
+            result.error ?? "The saved vehicle ID could not be resolved. Check Inventory before retrying.";
           setError(message);
           toast.error(message);
+          showConflictOnField(message);
           return;
         }
 
@@ -171,30 +280,93 @@ export function AddCarForm({ mode = "create", carId: initialCarId, isPublished =
         error={error}
         sections={sections}
         onCancel={() => router.push("/admin/inventory")}
-        onSaveDraft={() => { void save("draft"); }}
-        onPublish={() => { void save("publish"); }}
-        onSaveChanges={() => { void save("changes"); }}
-        summary={<FormSummary items={[
-          { label: "Listing status", value: published ? "Published" : carId ? "Draft saved" : "New vehicle" },
-          { label: "Vehicle", value: title?.trim() || "Untitled vehicle" },
-          { label: "Brand / model", value: [lookups.brands.find((item) => item.id === brandId)?.name, lookups.models.find((item) => item.id === modelId)?.name].filter(Boolean).join(" / ") || "Not selected" },
-          { label: "Stock ID", value: stockId || "Not entered" },
-          { label: "Location", value: lookups.locations.find((item) => item.id === locationId)?.name ?? "Not selected" },
-          { label: "Regular price", value: priceLabel },
-          { label: "Photos", value: `${imageCount} uploaded` },
-          { label: "Publishing checklist", value: !carId ? "Save a draft first" : imageCount === 0 || !(numericPrice > 0) ? "Add price and at least one photo" : "Price and photo present; server will validate on publish" },
-        ]} />}
+        onSaveDraft={() => {
+          void save("draft");
+        }}
+        onPublish={() => {
+          void save("publish");
+        }}
+        onSaveChanges={() => {
+          void save("changes");
+        }}
+        summary={
+          <FormSummary
+            items={[
+              {
+                label: "Listing status",
+                value: published ? "Published" : carId ? "Draft saved" : "New vehicle",
+              },
+              { label: "Vehicle", value: title?.trim() || "Untitled vehicle" },
+              {
+                label: "Brand / model",
+                value:
+                  [
+                    lookups.brands.find((item) => item.id === brandId)?.name,
+                    lookups.models.find((item) => item.id === modelId)?.name,
+                  ]
+                    .filter(Boolean)
+                    .join(" / ") || "Not selected",
+              },
+              { label: "Stock ID", value: stockId || "Not entered" },
+              {
+                label: "Location",
+                value: lookups.locations.find((item) => item.id === locationId)?.name ?? "Not selected",
+              },
+              { label: "Regular price", value: priceLabel },
+              { label: "Photos", value: `${imageCount} uploaded` },
+              {
+                label: "Publishing checklist",
+                value: !carId
+                  ? "Save a draft first"
+                  : imageCount === 0 || !(numericPrice > 0)
+                    ? "Add price and at least one photo"
+                    : "Price and photo present; server will validate on publish",
+              },
+            ]}
+          />
+        }
       >
-        {blockers.length > 0 && <FormNotice tone="error"><p className="font-medium">Before publishing:</p><ul className="mt-1 list-disc pl-5">{blockers.map((message, index) => <li key={`${index}-${message}`}>{message}</li>)}</ul></FormNotice>}
-        <BasicInformationSection invalid={sectionInvalid("basic-information")} lookups={lookups} onLookupsChange={setLookups} />
+        {blockers.length > 0 && (
+          <FormNotice tone="error">
+            <p className="font-medium">Before publishing:</p>
+            <ul className="mt-1 list-disc pl-5">
+              {blockers.map((message, index) => (
+                <li key={`${index}-${message}`}>{message}</li>
+              ))}
+            </ul>
+          </FormNotice>
+        )}
+        <BasicInformationSection
+          invalid={sectionInvalid("basic-information")}
+          mode={mode}
+          lookups={lookups}
+          onLookupsChange={setLookups}
+        />
         <SpecificationsSection invalid={sectionInvalid("specifications")} lookups={lookups} />
         <ExteriorInteriorSection invalid={sectionInvalid("exterior-interior")} lookups={lookups} />
-        <PricingPromotionSection invalid={sectionInvalid("pricing-promotion")} promotions={lookups.promotions} />
-        <WarrantyInspectionSection invalid={sectionInvalid("warranty-inspection")} warrantyTypes={lookups.warrantyTypes} />
-        <MediaSection invalid={sectionInvalid("media")} carId={carId} media={media} onMediaChange={setMedia} />
+        <PricingPromotionSection
+          invalid={sectionInvalid("pricing-promotion")}
+          promotions={lookups.promotions}
+        />
+        <WarrantyInspectionSection
+          invalid={sectionInvalid("warranty-inspection")}
+          warrantyTypes={lookups.warrantyTypes}
+        />
+        <MediaSection
+          invalid={sectionInvalid("media")}
+          carId={carId}
+          media={media}
+          onMediaChange={setMedia}
+        />
         <PublishingSection invalid={sectionInvalid("publishing")} />
       </AddCarShell>
-      <SuccessDialog isOpen={publishSuccessOpen} onClose={() => router.push("/admin/inventory")} title="Vehicle published successfully" description="The listing is now published according to its publishing settings." actionLabel="Go to inventory" />
+      <SuccessDialog
+        isOpen={publishSuccessOpen}
+        onClose={() => router.push("/admin/inventory")}
+        title="Vehicle published successfully"
+        description="The listing is now published according to its publishing settings."
+        actionLabel="Go to inventory"
+      />
     </FormProvider>
   );
 }

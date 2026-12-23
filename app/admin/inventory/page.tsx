@@ -25,8 +25,8 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
   const isArchivedView = params.archived === "true";
   const filters = parseInventoryFilters(params);
 
-  const [metrics, { rows, totalCount, failed: carsFailed }, addCarLookups, filterLookups] =
-    await Promise.all([
+  const [metrics, { rows, totalCount, failed: carsFailed }, addCarLookups, filterLookups] = await Promise.all(
+    [
       getInventoryMetrics(),
       getInventoryCars({
         search: params.q,
@@ -38,7 +38,8 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
       }),
       getAddCarLookups(),
       getFilterLookups(),
-    ]);
+    ],
+  );
 
   /*
    * A failed read is not an empty showroom.
@@ -91,6 +92,7 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
           value={metrics.total}
           icon={<Car />}
           change={metrics.totalChange}
+          changeIsPercentage={false}
           trend={metrics.totalTrend}
         />
         <MetricCard label="Available" value={metrics.available} icon={<CheckCircle2 />} />

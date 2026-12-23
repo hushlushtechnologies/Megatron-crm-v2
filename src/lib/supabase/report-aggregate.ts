@@ -85,11 +85,7 @@ interface RawResult {
  * not be shown Postgres error text — the sprint plan says so explicitly — so
  * the caller supplies its own wording for the person.
  */
-export function interpretCounted<TRow>(
-  result: RawResult,
-  limit: number,
-  label: string,
-): CountedRows<TRow> {
+export function interpretCounted<TRow>(result: RawResult, limit: number, label: string): CountedRows<TRow> {
   if (result.error) {
     console.error(`report aggregate "${label}" failed:`, result.error);
     return { rows: [], total: null, complete: false, error: result.error.message ?? "query failed" };

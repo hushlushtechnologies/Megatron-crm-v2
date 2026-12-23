@@ -14,7 +14,7 @@ import {
   describeFeeRule,
   feeAmountFils,
 } from "@/src/lib/utils/sales-pricing";
-import { formatBasisPoints } from "@/src/lib/utils/sales-deal-form";
+import { formatBasisPoints, percentFarAboveListed } from "@/src/lib/utils/sales-deal-form";
 import { formatFils, toFils } from "@/src/lib/utils/sales-money";
 import type { DealFee, FeeType } from "@/src/lib/types/sales-pricing";
 import type { DealSettings, SalesDealDetail } from "@/src/lib/types/sales-detail";
@@ -197,6 +197,22 @@ export function DealPricingDialog({
             helper="Taken off the proposed price."
           />
         </div>
+
+        {(() => {
+          const farAbove = percentFarAboveListed(
+            preview.proposedFils,
+            listed !== null ? toFils(listed) : null,
+          );
+          return farAbove === null ? null : (
+            <p
+              className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-500"
+              role="alert"
+            >
+              This price is {farAbove.toLocaleString("en-AE")}% above the listed price. Check it isn&apos;t a
+              typing mistake, such as an extra zero, before saving.
+            </p>
+          );
+        })()}
 
         {showFees && (
           <fieldset className="flex flex-col gap-2">

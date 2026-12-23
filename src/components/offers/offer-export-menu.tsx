@@ -98,12 +98,12 @@ export function OfferExportMenu({ promotionId }: OfferExportMenuProps) {
        */
       if (result.truncated && result.total !== null) {
         toast.warning(
-          `Exported ${result.count?.toLocaleString() ?? "some"} of ${result.total.toLocaleString()} rows — the cap was reached. Narrow the filters for the full set.`,
+          `Exported ${result.count?.toLocaleString("en-AE") ?? "some"} of ${result.total.toLocaleString("en-AE")} rows — the cap was reached. Narrow the filters for the full set.`,
         );
       } else {
         toast.success(
           `${chosen?.label ?? "Export"} downloaded${
-            result.count !== null ? ` — ${result.count.toLocaleString()} rows` : ""
+            result.count !== null ? ` — ${result.count.toLocaleString("en-AE")} rows` : ""
           }.`,
         );
       }
@@ -157,9 +157,7 @@ export function OfferExportMenu({ promotionId }: OfferExportMenuProps) {
           )}
 
           {dataset !== "campaigns" && (
-            <p className="text-warning text-xs">
-              Contains customer names. Internal use only.
-            </p>
+            <p className="text-warning text-xs">Contains customer names. Internal use only.</p>
           )}
 
           <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">

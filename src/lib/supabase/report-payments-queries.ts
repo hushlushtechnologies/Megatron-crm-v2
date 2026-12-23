@@ -1,27 +1,13 @@
 import { createClient } from "@/src/lib/supabase/server";
-import {
-  AGGREGATE_PAGE,
-  figureFrom,
-  interpretCounted,
-  type ReportFigure,
-} from "@/src/lib/supabase/report-aggregate";
+import { AGGREGATE_PAGE, figureFrom, interpretCounted } from "@/src/lib/supabase/report-aggregate";
 import { averageFils, money, sumFils, type Money } from "@/src/lib/utils/report-money";
-import {
-  bucketPayments,
-  dailyTotals,
-  methodTotals,
-  paymentTotals,
-} from "@/src/lib/utils/payment-totals";
+import { bucketPayments, dailyTotals, methodTotals, paymentTotals } from "@/src/lib/utils/payment-totals";
 import { resolveReportRange, type ReportRangeId } from "@/src/lib/utils/report-time";
 import { daysBetweenDubai } from "@/src/lib/utils/report-grouping";
 import type { ReportFilters } from "@/src/lib/utils/report-filters";
 import type { NamedCount } from "@/src/lib/types/report-customers";
 import {
-  AWAITING_STATUS,
-  SETTLED_STATUS,
   type AgedPaymentRow,
-  type DailyTotalRow,
-  type MethodTotalRow,
   type PaymentsReportData,
   type RefundRow,
 } from "@/src/lib/types/report-payments";
@@ -74,8 +60,6 @@ interface PaymentRow {
   verified_by_name: string | null;
 }
 
-/** Rows that settled: the money moved and stayed. */
-const isSettled = (row: PaymentRow) => row.status === SETTLED_STATUS;
 const isIncoming = (row: PaymentRow) => row.direction === "in";
 const isOutgoing = (row: PaymentRow) => row.direction === "out";
 
@@ -182,7 +166,10 @@ export async function getPaymentsReport(
         dealNumber: row.deal_number,
         customerName: row.customer_name,
         method: row.method,
-        amount: money(sumFils([row], (one) => one.amount), currency),
+        amount: money(
+          sumFils([row], (one) => one.amount),
+          currency,
+        ),
         reason: row.status_reason,
         recordedByName: row.recorded_by_name ?? "Unknown",
         verifiedByName: row.verified_by_name,
@@ -206,7 +193,10 @@ export async function getPaymentsReport(
         dealNumber: row.deal_number,
         customerName: row.customer_name,
         method: row.method,
-        amount: money(sumFils([row], (one) => one.amount), currency),
+        amount: money(
+          sumFils([row], (one) => one.amount),
+          currency,
+        ),
         recordedByName: row.recorded_by_name ?? "Unknown",
         daysWaiting: daysBetweenDubai(row.paid_on),
       }))

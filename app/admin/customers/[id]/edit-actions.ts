@@ -21,7 +21,7 @@ interface SourceRelation {
 interface AuditedProfileSnapshot {
   first_name: string;
   last_name: string;
-  email: string;
+  email: string | null;
   phone: string;
 
   alternative_phone: string | null;
@@ -182,12 +182,16 @@ hint: ${beforeError.hint ?? "none"}`,
      DUPLICATE EMAIL CHECK
   ========================================================= */
 
-  const { data: existingEmail, error: existingEmailError } = await supabase
-    .from("customer_profiles")
-    .select("id")
-    .eq("email", parsed.data.email)
-    .neq("id", customerId)
-    .maybeSingle();
+  const nextEmail = parsed.data.email || null;
+
+  const { data: existingEmail, error: existingEmailError } = nextEmail
+    ? await supabase
+        .from("customer_profiles")
+        .select("id")
+        .eq("email", nextEmail)
+        .neq("id", customerId)
+        .maybeSingle()
+    : { data: null, error: null };
 
   if (existingEmailError) {
     console.error(
@@ -220,7 +224,7 @@ hint: ${existingEmailError.hint ?? "none"}`,
 
     last_name: parsed.data.last_name,
 
-    email: parsed.data.email,
+    email: nextEmail,
 
     phone,
 
@@ -244,7 +248,7 @@ hint: ${existingEmailError.hint ?? "none"}`,
 
       last_name: parsed.data.last_name,
 
-      email: parsed.data.email,
+      email: nextEmail,
 
       phone,
 

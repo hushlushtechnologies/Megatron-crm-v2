@@ -43,7 +43,7 @@ interface ReportFigureCardProps {
   definition: string;
   /** Which date put a record in this period. Shown under the label. */
   basis?: string;
-  /** The figure. Null value means the lookup failed. */
+  /** The figure. Null value with an error means the lookup failed; without one, there was nothing to calculate. */
   figure: ReportFigure<number | Money>;
   /** Rendered when the figure is a plain count rather than money. */
   suffix?: string;
@@ -53,14 +53,11 @@ function isMoney(value: number | Money): value is Money {
   return typeof value === "object" && value !== null && "display" in value;
 }
 
-export function ReportFigureCard({
-  label,
-  definition,
-  basis,
-  figure,
-  suffix,
-}: ReportFigureCardProps) {
-  const failed = figure.value === null;
+export function ReportFigureCard({ label, definition, basis, figure, suffix }: ReportFigureCardProps) {
+  // No value and no error is not a failure: it is a ratio or average with
+  // nothing to divide by yet (no buyers, no payments, no follow-ups due).
+  const empty = figure.value === null && figure.error === null;
+  const failed = figure.value === null && !empty;
 
   return (
     <div className="surface-card flex min-w-0 flex-col gap-1 p-4">
@@ -87,7 +84,12 @@ export function ReportFigureCard({
         </Tooltip>
       </div>
 
-      {failed ? (
+      {empty ? (
+        <>
+          <p className="text-text-muted mt-0.5 text-[20px] font-semibold">—</p>
+          <p className="text-caption text-text-subtle">Nothing to work this out from in this period.</p>
+        </>
+      ) : failed ? (
         <>
           <p className="text-text-muted mt-0.5 text-[20px] font-semibold">Unavailable</p>
           <p className="text-caption text-text-subtle">
@@ -103,7 +105,9 @@ export function ReportFigureCard({
           </p>
 
           {figure.complete ? (
-            basis ? <p className="text-caption text-text-subtle">By {basis}</p> : null
+            basis ? (
+              <p className="text-caption text-text-subtle">By {basis}</p>
+            ) : null
           ) : (
             /*
               A partial figure says so on the card, not only in the page

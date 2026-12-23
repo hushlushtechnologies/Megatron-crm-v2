@@ -31,7 +31,7 @@ export function computePricePreview(
   const discountLabel =
     promotion.discount_type === "percentage"
       ? `${promotion.discount_value}% off`
-      : `AED ${promotion.discount_value.toLocaleString()} off`;
+      : `AED ${promotion.discount_value.toLocaleString("en-AE")} off`;
 
   return {
     original: regularPrice,

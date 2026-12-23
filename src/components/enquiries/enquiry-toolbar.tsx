@@ -7,10 +7,7 @@ import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { FilterBar } from "@/src/components/shared/filter-bar";
 import { SortControl } from "@/src/components/shared/sort-control";
-import {
-  EnquiryFilterDrawer,
-  type FilterOption,
-} from "@/src/components/enquiries/enquiry-filter-drawer";
+import { EnquiryFilterDrawer, type FilterOption } from "@/src/components/enquiries/enquiry-filter-drawer";
 
 import { cn } from "@/src/lib/utils/cn";
 import {
@@ -216,14 +213,14 @@ export function EnquiryToolbar({
               )}
             </Button>
 
-            <SortControl options={sortOptions} value={sortId} onChange={(value) => onSortChange(value as EnquirySortId)} />
+            <SortControl
+              options={sortOptions}
+              value={sortId}
+              onChange={(value) => onSortChange(value as EnquirySortId)}
+            />
           </div>
 
-          <div
-            className="flex shrink-0 items-center gap-2 lg:ml-auto"
-            role="status"
-            aria-live="polite"
-          >
+          <div className="flex shrink-0 items-center gap-2 lg:ml-auto" role="status" aria-live="polite">
             <span
               aria-hidden="true"
               className="bg-success size-1.5 rounded-full shadow-[0_0_8px_rgba(50,183,105,0.4)]"
@@ -231,7 +228,7 @@ export function EnquiryToolbar({
 
             <span className="text-text-subtle text-xs whitespace-nowrap">
               <strong className="text-text-primary font-semibold tabular-nums">
-                {resultCount.toLocaleString()}
+                {resultCount.toLocaleString("en-AE")}
               </strong>{" "}
               {resultCount === 1 ? "enquiry" : "enquiries"}
             </span>

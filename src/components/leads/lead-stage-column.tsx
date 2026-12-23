@@ -314,12 +314,12 @@ export function LeadStageColumn({
             <span className="sr-only">
               {count} {count === 1 ? "lead" : "leads"}
             </span>
-            <span aria-hidden="true">{count.toLocaleString()}</span>
+            <span aria-hidden="true">{count.toLocaleString("en-AE")}</span>
           </span>
         </div>
 
         {totalValue !== undefined && totalValue > 0 && (
-          <p className="text-text-subtle mt-2 text-xs">AED {totalValue.toLocaleString()}</p>
+          <p className="text-text-subtle mt-2 text-xs">AED {totalValue.toLocaleString("en-AE")}</p>
         )}
       </div>
 

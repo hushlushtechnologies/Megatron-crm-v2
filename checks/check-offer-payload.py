@@ -16,7 +16,7 @@ import pathlib
 import re
 import sys
 
-REPO = pathlib.Path("/home/claude/hushlushtechnologies/optimus_megatron_crm")
+REPO = pathlib.Path(__file__).resolve().parent.parent
 
 schema_src = (REPO / "src/lib/validation/offers.ts").read_text()
 form_src = (REPO / "src/components/offers/offer-form.tsx").read_text()

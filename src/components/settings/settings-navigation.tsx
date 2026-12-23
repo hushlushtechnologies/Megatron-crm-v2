@@ -6,11 +6,7 @@ import { useState } from "react";
 import { ChevronDown, Lock } from "lucide-react";
 
 import { cn } from "@/src/lib/utils/cn";
-import {
-  SETTINGS_CATEGORIES,
-  resolveSettingsPages,
-  type SettingsPage,
-} from "@/src/lib/types/settings-registry";
+import { SETTINGS_CATEGORIES, resolveSettingsPages } from "@/src/lib/types/settings-registry";
 
 /*
 |--------------------------------------------------------------------------
@@ -89,9 +85,7 @@ export function SettingsNavigation({ visibleIds }: SettingsNavigationProps) {
             >
               <span className="flex min-w-0 items-center gap-2.5">
                 <Icon className="text-text-subtle size-4 shrink-0" aria-hidden="true" />
-                <span className="text-body-sm text-text-primary truncate font-medium">
-                  {category.label}
-                </span>
+                <span className="text-body-sm text-text-primary truncate font-medium">{category.label}</span>
               </span>
               <ChevronDown
                 className={cn(
@@ -129,9 +123,7 @@ export function SettingsNavigation({ visibleIds }: SettingsNavigationProps) {
                       >
                         <span className="truncate">{page.label}</span>
                         <Lock className="size-3 shrink-0" aria-hidden="true" />
-                        <span className="sr-only">
-                          Not available yet. {page.note}
-                        </span>
+                        <span className="sr-only">Not available yet. {page.note}</span>
                       </span>
                     </li>
                   );

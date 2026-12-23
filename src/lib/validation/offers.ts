@@ -2,11 +2,7 @@ import { z } from "zod";
 
 import { percentToBps } from "@/src/lib/utils/sales-pricing";
 
-import {
-  PROMOTION_STATUSES,
-  PROMOTION_TYPES,
-  STACKING_POLICIES,
-} from "@/src/lib/types/offers";
+import { PROMOTION_STATUSES, PROMOTION_TYPES, STACKING_POLICIES } from "@/src/lib/types/offers";
 
 /*
 |--------------------------------------------------------------------------
@@ -30,7 +26,10 @@ const moneyText = z
 /** A `datetime-local` value, given the Dubai offset. Blank means none. */
 const dubaiDateTime = z
   .union([
-    z.string().trim().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Pick a date and time."),
+    z
+      .string()
+      .trim()
+      .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, "Pick a date and time."),
     z.literal(""),
   ])
   .transform((value) => (value === "" ? null : `${value}:00+04:00`));
@@ -73,7 +72,7 @@ export const upsertPromotionSchema = z
     promotionType: z.enum(PROMOTION_TYPES),
 
     discountType: z.enum(["percentage", "fixed"]),
-    /* Percent 0–100, or whole dirhams. Checked against the type below. */
+    /* Percent below 100, or whole dirhams. Checked against the type below. */
     discountValue: z.coerce.number().min(0, "A discount can't be negative."),
 
     startsAt: dubaiDateTime,
@@ -114,12 +113,15 @@ export const upsertPromotionSchema = z
     eligibilityRules: z.array(offerEligibilityRuleSchema).max(20).default([]),
   })
   .superRefine((value, ctx) => {
-    /* A percentage over 100 would price the car below nothing. */
-    if (value.discountType === "percentage" && value.discountValue > 100) {
+    /*
+     * 100% would give the car away and over 100 would price it below nothing,
+     * so a campaign's percentage has to stay under 100.
+     */
+    if (value.discountType === "percentage" && value.discountValue >= 100) {
       ctx.addIssue({
         code: "custom",
         path: ["discountValue"],
-        message: "A percentage discount can't be more than 100%.",
+        message: "A percentage discount has to be less than 100%.",
       });
     }
 

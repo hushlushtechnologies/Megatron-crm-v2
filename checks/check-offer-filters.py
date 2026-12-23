@@ -20,7 +20,7 @@ import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path("/home/claude/hushlushtechnologies/optimus_megatron_crm")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 failures: list[str] = []
 

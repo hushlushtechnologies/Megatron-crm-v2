@@ -184,7 +184,7 @@ export function TestDriveDetailHeader({
               <Dropdown>
                 <DropdownTrigger>
                   <IconButton aria-label="More actions" variant="outline" size="sm">
-                    <MoreVertical className="size-4" />
+                    <MoreVertical className="size-4" aria-hidden="true" />
                   </IconButton>
                 </DropdownTrigger>
                 <DropdownContent align="end" className="w-64 py-1">

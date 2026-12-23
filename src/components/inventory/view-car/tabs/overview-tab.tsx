@@ -20,7 +20,7 @@ export function OverviewTab({ car }: { car: CarDetail }) {
       <DetailSection title="Specifications">
         <DetailRow
           label="Mileage"
-          value={car.mileage_km !== null ? `${car.mileage_km.toLocaleString()} km` : null}
+          value={car.mileage_km !== null ? `${car.mileage_km.toLocaleString("en-AE")} km` : null}
         />
         <DetailRow label="Fuel Type" value={car.fuel_type?.name} />
         <DetailRow label="Transmission" value={car.transmission?.name} />

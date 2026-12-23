@@ -43,7 +43,7 @@ export function generateInventoryPdf(rows: ExportRow[]): Buffer {
   doc.setFontSize(8);
   doc.setTextColor(200, 205, 215);
   doc.text(
-    `Generated ${new Date().toLocaleString()} · ${rows.length} vehicle${rows.length === 1 ? "" : "s"}`,
+    `Generated ${new Date().toLocaleString("en-AE", { timeZone: "Asia/Dubai" })} · ${rows.length} vehicle${rows.length === 1 ? "" : "s"}`,
     pageWidth - 14,
     17,
     { align: "right" },
@@ -75,8 +75,8 @@ export function generateInventoryPdf(rows: ExportRow[]): Buffer {
       r.model ?? "—",
       r.variant ?? "—",
       String(r.manufacturing_year),
-      r.regular_price !== null ? r.regular_price.toLocaleString() : "—",
-      r.mileage_km !== null ? r.mileage_km.toLocaleString() : "—",
+      r.regular_price !== null ? r.regular_price.toLocaleString("en-AE") : "—",
+      r.mileage_km !== null ? r.mileage_km.toLocaleString("en-AE") : "—",
       r.location ?? "—",
       r.collection ?? "—",
       r.fuel ?? "—",

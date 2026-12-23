@@ -385,7 +385,7 @@ export function MetricCard({
 
           <p className="text-text-primary min-w-0 truncate text-[22px] leading-none font-semibold tracking-[-0.025em] tabular-nums sm:text-[23px]">
             {prefix}
-            {Math.round(animatedValue).toLocaleString()}
+            {Math.round(animatedValue).toLocaleString("en-AE")}
             {suffix}
           </p>
 
@@ -450,7 +450,7 @@ export function MetricCard({
                   <Minus className="size-3" strokeWidth={2} aria-hidden="true" />
                 )}
 
-                {Math.abs(change).toLocaleString()}
+                {Math.abs(change).toLocaleString("en-AE")}
                 {changeIsPercentage ? "%" : ""}
               </span>
 

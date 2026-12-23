@@ -30,8 +30,8 @@ const TEMPERATURES = ["Hot", "Warm", "Cold"] as const;
  * Turning an enquiry into a lead.
  *
  * A review step rather than a button, because a customer record needs more
- * than a website form collects: a first and last name, a working email and a
- * UAE mobile. Anything missing is asked for here, where the person has the
+ * than a website form always collects: a first and last name and a UAE mobile
+ * (email is optional). Anything missing is asked for here, where the person has the
  * enquiry in front of them — not reported as a failure afterwards.
  */
 export function ConvertEnquiryDialog({
@@ -73,8 +73,7 @@ export function ConvertEnquiryDialog({
   const canSubmit =
     !saving &&
     stageId !== "" &&
-    (!creatingCustomer ||
-      (firstName.trim() !== "" && lastName.trim() !== "" && email.trim() !== "" && phone.trim() !== ""));
+    (!creatingCustomer || (firstName.trim() !== "" && lastName.trim() !== "" && phone.trim() !== ""));
 
   const submit = async () => {
     setError(null);
@@ -227,10 +226,9 @@ export function ConvertEnquiryDialog({
             <Input
               label="Email"
               type="email"
-              required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              hint={enquiry.email ? undefined : "The enquiry didn't include one."}
+              hint={enquiry.email ? undefined : "Optional. The enquiry didn't include one."}
             />
 
             <Input

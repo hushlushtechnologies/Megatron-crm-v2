@@ -466,9 +466,9 @@ export const linkEnquiryCustomerSchema = z.object({
 /*
  * Converting is a review step, not a button that guesses.
  *
- * A customer record needs a first and last name, a valid email and a UAE
- * mobile — more than a website form usually collects. So the person
- * converting confirms or completes those four fields here, and sees exactly
+ * A customer record needs a first and last name and a UAE mobile (email is
+ * optional) — more than a website form always collects. So the person
+ * converting confirms or completes those fields here, and sees exactly
  * what is missing instead of a failure after the fact.
  */
 export const convertEnquirySchema = z
@@ -499,14 +499,6 @@ export const convertEnquirySchema = z
 
     if (value.lastName === "") {
       ctx.addIssue({ code: "custom", path: ["lastName"], message: "Enter a last name." });
-    }
-
-    if (value.email === "") {
-      ctx.addIssue({
-        code: "custom",
-        path: ["email"],
-        message: "A customer record needs an email address.",
-      });
     }
 
     if (value.phone === "") {

@@ -9,13 +9,26 @@ import { assessPassword } from "@/src/lib/utils/staff-password";
 | messages match, but nothing trusts the form.
 */
 
+/*
+| Optional fields come from FormData, where a field the form doesn't render
+| arrives as null rather than "". Treating null as "not given" matters: before,
+| the edit and invite dialogs (which have no showroom field) failed every time
+| with "Check the highlighted fields." and nothing highlighted.
+*/
 const trimmedOptional = (max: number) =>
   z
     .string()
     .trim()
     .max(max)
-    .optional()
-    .transform((value) => (value === "" ? undefined : value));
+    .nullish()
+    .transform((value) => (value ? value : undefined));
+
+const optionalShowroomId = z
+  .string()
+  .uuid()
+  .nullish()
+  .or(z.literal(""))
+  .transform((value) => (value ? value : undefined));
 
 export const inviteStaffSchema = z.object({
   email: z
@@ -30,12 +43,7 @@ export const inviteStaffSchema = z.object({
   phone: trimmedOptional(40),
   department: trimmedOptional(80),
   jobTitle: trimmedOptional(80),
-  showroomId: z
-    .string()
-    .uuid()
-    .optional()
-    .or(z.literal(""))
-    .transform((value) => (value ? value : undefined)),
+  showroomId: optionalShowroomId,
 });
 
 export type InviteStaffInput = z.infer<typeof inviteStaffSchema>;
@@ -46,12 +54,7 @@ export const editStaffSchema = z.object({
   phone: trimmedOptional(40),
   department: trimmedOptional(80),
   jobTitle: trimmedOptional(80),
-  showroomId: z
-    .string()
-    .uuid()
-    .optional()
-    .or(z.literal(""))
-    .transform((value) => (value ? value : undefined)),
+  showroomId: optionalShowroomId,
 });
 
 export const changeStaffRoleSchema = z.object({

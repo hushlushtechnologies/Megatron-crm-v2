@@ -15,7 +15,7 @@ import re
 import sys
 import pathlib
 
-REPO = pathlib.Path("/home/claude/hushlushtechnologies/optimus_megatron_crm")
+REPO = pathlib.Path(__file__).resolve().parent.parent
 
 # Written or substantially changed in Sprint 7.
 # WHAT THIS SCANS, AND WHY IT CHANGED

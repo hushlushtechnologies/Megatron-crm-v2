@@ -207,9 +207,8 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
           <p className="text-body-sm text-text-primary flex items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2.5">
             <Info className="mt-0.5 size-4 shrink-0 text-amber-400" aria-hidden="true" />
             <span>
-              The program can&apos;t be switched on until both the earn rate and the redemption rate
-              are set below. That&apos;s deliberate — without them, points would be credited at a
-              rate nobody chose.
+              The program can&apos;t be switched on until both the earn rate and the redemption rate are set
+              below. That&apos;s deliberate — without them, points would be credited at a rate nobody chose.
             </span>
           </p>
         )}
@@ -225,12 +224,7 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
           EARNING
       =================================================== */}
 
-      <FormSection
-        step={1}
-        title="Earning"
-        description="How a sale turns into points."
-        done={hasEarn}
-      >
+      <FormSection step={1} title="Earning" description="How a sale turns into points." done={hasEarn}>
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
@@ -250,7 +244,7 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
                 <p className="text-body-sm text-text-muted mt-1.5">
                   A AED 250,000 car earns{" "}
                   <strong className="text-text-primary font-medium tabular-nums">
-                    {(250 * earnRate).toLocaleString()}
+                    {(250 * earnRate).toLocaleString("en-AE")}
                   </strong>{" "}
                   points.
                 </p>
@@ -278,8 +272,7 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
             </p>
 
             <p className="text-body-sm text-text-muted">
-              All off by default. A lead or an enquiry can never credit points — there is no event
-              for it.
+              All off by default. A lead or an enquiry can never credit points — there is no event for it.
             </p>
 
             <ul className="border-border divide-border divide-y rounded-lg border">
@@ -345,7 +338,7 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
               <p className="text-body-sm text-text-muted mt-1.5">
                 1,000 points are worth{" "}
                 <strong className="text-text-primary font-medium tabular-nums">
-                  AED {(1000 / redeemRate).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                  AED {(1000 / redeemRate).toLocaleString("en-AE", { maximumFractionDigits: 2 })}
                 </strong>
                 .
               </p>
@@ -354,16 +347,15 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
             {/* The round trip, which is the number that actually matters. */}
             {hasEarn && hasRedeem && (
               <p className="text-body-sm text-text-muted border-border bg-card-hover/40 mt-2 rounded-md border px-3 py-2">
-                Round trip: a AED 250,000 car earns {(250 * earnRate).toLocaleString()} points,
-                worth{" "}
+                Round trip: a AED 250,000 car earns {(250 * earnRate).toLocaleString("en-AE")} points, worth{" "}
                 <strong className="text-text-primary font-medium">
                   AED{" "}
-                  {((250 * earnRate) / redeemRate).toLocaleString(undefined, {
+                  {((250 * earnRate) / redeemRate).toLocaleString("en-AE", {
                     maximumFractionDigits: 2,
                   })}
                 </strong>{" "}
                 — about{" "}
-                {(((250 * earnRate) / redeemRate / 250000) * 100).toLocaleString(undefined, {
+                {(((250 * earnRate) / redeemRate / 250000) * 100).toLocaleString("en-AE", {
                   maximumFractionDigits: 2,
                 })}
                 % back.
@@ -413,7 +405,11 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
           REFUNDS
       =================================================== */}
 
-      <FormSection step={3} title="Refunds and cancellations" description="What happens to points when a sale comes undone.">
+      <FormSection
+        step={3}
+        title="Refunds and cancellations"
+        description="What happens to points when a sale comes undone."
+      >
         <div className="flex flex-col gap-4">
           <Select
             label="When a sale is refunded or cancelled"
@@ -431,10 +427,10 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
             here rather than discovered later.
           */}
           <p className="text-body-sm text-text-muted border-border bg-card-hover/40 rounded-md border px-3 py-2.5">
-            Points the customer has already <strong className="text-text-primary">spent</strong>
-            {" "}can&apos;t be taken back. If a refunded sale earned 1,000 points and 400 were
-            already used, 600 come back and the other 400 stay with the customer — the refund still
-            goes through, and says so. Points that had already expired are not taken twice either.
+            Points the customer has already <strong className="text-text-primary">spent</strong> can&apos;t be
+            taken back. If a refunded sale earned 1,000 points and 400 were already used, 600 come back and
+            the other 400 stay with the customer — the refund still goes through, and says so. Points that had
+            already expired are not taken twice either.
           </p>
 
           <div className="border-border rounded-lg border px-4 py-3">
@@ -459,9 +455,7 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
       {canEdit && (
         <div className="surface-card flex flex-wrap items-center justify-between gap-3 p-4">
           <p className="text-body-sm text-text-muted">
-            {configured
-              ? "Both rates are set."
-              : "Set both rates to be able to switch the program on."}
+            {configured ? "Both rates are set." : "Set both rates to be able to switch the program on."}
           </p>
 
           <Button
@@ -478,8 +472,8 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
       {!canEdit && (
         <p className="text-body-sm text-text-muted flex items-start gap-2">
           <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-400" aria-hidden="true" />
-          You can see these settings but not change them. Changing the earn rate or the conversion
-          needs the loyalty settings permission.
+          You can see these settings but not change them. Changing the earn rate or the conversion needs the
+          loyalty settings permission.
         </p>
       )}
 
@@ -521,8 +515,8 @@ export function LoyaltySettingsForm({ settings, rules, canEdit }: LoyaltySetting
       {configured && settings.isEnabled && (
         <p className="text-body-sm text-text-muted flex items-start gap-2">
           <CircleCheck className="mt-0.5 size-4 shrink-0 text-emerald-400" aria-hidden="true" />
-          The program is running. Changing a rate affects future events only — nothing already
-          credited or redeemed is recalculated.
+          The program is running. Changing a rate affects future events only — nothing already credited or
+          redeemed is recalculated.
         </p>
       )}
     </div>

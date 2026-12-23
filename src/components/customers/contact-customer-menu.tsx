@@ -5,7 +5,7 @@ import { Dropdown, DropdownTrigger, DropdownContent } from "@/src/components/ui/
 import { Button } from "@/src/components/ui/button";
 
 interface ContactCustomerMenuProps {
-  email: string;
+  email: string | null;
   phone: string;
 }
 
@@ -24,14 +24,16 @@ export function ContactCustomerMenu({ email, phone }: ContactCustomerMenuProps) 
         </Button>
       </DropdownTrigger>
       <DropdownContent align="start" className="w-52 py-1">
-        <a
-          href={`mailto:${email}`}
-          role="menuitem"
-          className="text-body-sm text-text-primary hover:bg-card-hover flex items-center gap-2.5 px-4 py-2"
-        >
-          <Mail className="text-text-muted size-4" aria-hidden="true" />
-          Email
-        </a>
+        {email && (
+          <a
+            href={`mailto:${email}`}
+            role="menuitem"
+            className="text-body-sm text-text-primary hover:bg-card-hover flex items-center gap-2.5 px-4 py-2"
+          >
+            <Mail className="text-text-muted size-4" aria-hidden="true" />
+            Email
+          </a>
+        )}
         <a
           href={`tel:${phone}`}
           role="menuitem"

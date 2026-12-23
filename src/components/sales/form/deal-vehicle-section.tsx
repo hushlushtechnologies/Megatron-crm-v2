@@ -29,6 +29,11 @@ function VehicleRow({ vehicle }: { vehicle: TestDriveVehicleOption }) {
         {vehicle.location_name ? ` · ${vehicle.location_name}` : ""}
         {vehicle.status_name ? ` · ${vehicle.status_name}` : ""}
       </p>
+      {vehicle.is_draft && (
+        <p className="truncate text-[0.7rem] leading-[1.4] font-medium text-amber-500">
+          Draft — not on the website yet
+        </p>
+      )}
     </div>
   );
 }

@@ -33,7 +33,7 @@ export async function generateCustomerExcel(rows: CustomerExportRow[]): Promise<
       source: row.source ?? "",
       location: row.location ?? "",
       status: row.lifecycle_status,
-      joined: new Date(row.created_at).toLocaleDateString(),
+      joined: new Date(row.created_at).toLocaleDateString("en-AE", { timeZone: "Asia/Dubai" }),
       active_deals: row.activeDealsCount,
       purchased: row.purchasedCount,
     });

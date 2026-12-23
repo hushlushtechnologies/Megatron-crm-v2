@@ -1,4 +1,4 @@
-import { formatTime } from "@/src/lib/utils/test-drive-format";
+import { formatDay, formatTime, toDubaiIsoDate } from "@/src/lib/utils/test-drive-format";
 import type { CheckInWindowState } from "@/src/lib/types/test-drive";
 
 export const DEFAULT_CHECK_IN_OPENS_MINUTES = 60;
@@ -31,11 +31,26 @@ export function getCheckInWindow({
   return { state: "open", late: nowMs > startMs };
 }
 
+/**
+ * When check-in opens, with the day: "today at 10:00", "tomorrow at 10:00" or
+ * "on Fri 18 Dec at 10:00". The time alone read as today for a booking days away.
+ */
+export function describeOpensAt(opensAtIso: string, nowMs: number = Date.now()): string {
+  const time = formatTime(opensAtIso);
+  const opensDay = toDubaiIsoDate(opensAtIso);
+  if (opensDay === toDubaiIsoDate(new Date(nowMs))) return `today at ${time}`;
+  if (opensDay === toDubaiIsoDate(new Date(nowMs + 24 * 60 * 60_000))) return `tomorrow at ${time}`;
+  return `on ${formatDay(opensAtIso)} at ${time}`;
+}
+
 /** The sentence a person reads, and whether check-in can go ahead. */
-export function describeCheckInWindow(window: CheckInWindowState): { ok: boolean; text: string } {
+export function describeCheckInWindow(
+  window: CheckInWindowState,
+  nowMs: number = Date.now(),
+): { ok: boolean; text: string } {
   switch (window.state) {
     case "too_early":
-      return { ok: false, text: `Check-in opens at ${formatTime(window.opensAtIso)}.` };
+      return { ok: false, text: `Check-in opens ${describeOpensAt(window.opensAtIso, nowMs)}.` };
     case "ended":
       return {
         ok: false,

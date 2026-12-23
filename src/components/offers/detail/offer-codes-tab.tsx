@@ -133,8 +133,7 @@ export function OfferCodesTab({ detail, canManage }: OfferCodesTabProps) {
           </p>
 
           <p className="text-body-sm text-text-muted mt-0.5 max-w-xl">
-            A code is optional. Without one, this campaign applies automatically to whatever it
-            targets.
+            A code is optional. Without one, this campaign applies automatically to whatever it targets.
           </p>
         </div>
 
@@ -197,8 +196,8 @@ export function OfferCodesTab({ detail, canManage }: OfferCodesTabProps) {
 
                 <div className="text-body-sm text-text-muted flex flex-wrap gap-x-4 gap-y-1">
                   <span className="text-text-primary tabular-nums">
-                    Used {item.usedCount.toLocaleString()}
-                    {item.usageLimit !== null && ` of ${item.usageLimit.toLocaleString()}`}
+                    Used {item.usedCount.toLocaleString("en-AE")}
+                    {item.usageLimit !== null && ` of ${item.usageLimit.toLocaleString("en-AE")}`}
                   </span>
 
                   <span>
@@ -269,8 +268,8 @@ export function OfferCodesTab({ detail, canManage }: OfferCodesTabProps) {
           </div>
 
           <p className="text-body-sm text-text-muted">
-            Codes are unique across every campaign, so if this one is taken you&apos;ll be told.
-            Limits are enforced in the database when the code is redeemed, not in the browser.
+            Codes are unique across every campaign, so if this one is taken you&apos;ll be told. Limits are
+            enforced in the database when the code is redeemed, not in the browser.
           </p>
 
           <div className="flex justify-end gap-2">

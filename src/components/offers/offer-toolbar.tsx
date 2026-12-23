@@ -136,8 +136,7 @@ export function OfferToolbar({
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   /* A pinned status isn't a filter the person chose, so it isn't counted. */
-  const activeCount =
-    countActiveOfferFilters(filters) - (statusLocked && filters.status ? 1 : 0);
+  const activeCount = countActiveOfferFilters(filters) - (statusLocked && filters.status ? 1 : 0);
 
   const chips = useMemo(() => buildChips(filters, staff, statusLocked), [filters, staff, statusLocked]);
 
@@ -214,7 +213,7 @@ export function OfferToolbar({
 
             <span className="text-text-subtle text-xs whitespace-nowrap">
               <strong className="text-text-primary font-semibold tabular-nums">
-                {resultCount.toLocaleString()}
+                {resultCount.toLocaleString("en-AE")}
               </strong>{" "}
               {resultCount === 1 ? "campaign" : "campaigns"}
             </span>

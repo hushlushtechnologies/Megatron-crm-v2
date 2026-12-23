@@ -13,7 +13,11 @@ interface SelectActionDialogProps {
   selectLabel: string;
   options: { value: string; label: string }[];
   confirmLabel?: string;
-  onConfirm: (value: string) => Promise<void>;
+  /**
+   * Resolve true when the action worked and the dialog closes itself; false
+   * keeps it open to try again. Nothing (void) leaves closing to the caller.
+   */
+  onConfirm: (value: string) => Promise<boolean | void>;
 }
 
 export function SelectActionDialog({
@@ -32,9 +36,12 @@ export function SelectActionDialog({
   const handleConfirm = async () => {
     if (!value) return;
     setIsLoading(true);
-    await onConfirm(value);
+    const done = await onConfirm(value);
     setIsLoading(false);
-    setValue("");
+    if (done === true) {
+      setValue("");
+      onClose();
+    }
   };
 
   const handleClose = () => {

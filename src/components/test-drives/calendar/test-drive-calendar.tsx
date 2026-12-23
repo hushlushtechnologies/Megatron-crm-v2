@@ -115,8 +115,8 @@ export function TestDriveCalendar({ rows, truncated, params, options, permission
           className="text-caption text-text-primary flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2"
         >
           <TriangleAlert className="size-3.5 shrink-0 text-amber-400" aria-hidden="true" />
-          Showing the first {CALENDAR_ROW_CAP.toLocaleString()} appointments in this period. Use the filters
-          or a shorter view to narrow it down.
+          Showing the first {CALENDAR_ROW_CAP.toLocaleString("en-AE")} appointments in this period. Use the
+          filters or a shorter view to narrow it down.
         </div>
       )}
 

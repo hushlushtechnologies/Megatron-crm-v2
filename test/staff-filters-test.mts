@@ -14,7 +14,12 @@ import {
   summariseStaff,
   writeStaffFiltersToParams,
 } from "../src/lib/utils/staff-filters.ts";
-import { STAFF_STATUSES, type StaffMember, type StaffPermissions, type StaffStatus } from "../src/lib/types/staff.ts";
+import {
+  STAFF_STATUSES,
+  type StaffMember,
+  type StaffPermissions,
+  type StaffStatus,
+} from "../src/lib/types/staff.ts";
 
 /*
  * The staff list's pure logic, and — more importantly — the authority rules.
@@ -57,6 +62,7 @@ function member(over: Partial<StaffMember> & { id: string }): StaffMember {
   return {
     staffCode: `OMC-STF-${over.id.padStart(6, "0")}`,
     fullName: "Person",
+    nameOnFile: "Person",
     email: null,
     avatarUrl: null,
     roleId: "role",
@@ -74,11 +80,35 @@ function member(over: Partial<StaffMember> & { id: string }): StaffMember {
   };
 }
 
-const sa1 = member({ id: "1", fullName: "Aisha Super", roleName: "Super Admin", roleRank: 0, roleProtected: true });
-const sa2 = member({ id: "2", fullName: "Bilal Super", roleName: "Super Admin", roleRank: 0, roleProtected: true });
-const admin = member({ id: "3", fullName: "Carl Admin", roleName: "Admin", roleRank: 10, department: "Head Office" });
+const sa1 = member({
+  id: "1",
+  fullName: "Aisha Super",
+  roleName: "Super Admin",
+  roleRank: 0,
+  roleProtected: true,
+});
+const sa2 = member({
+  id: "2",
+  fullName: "Bilal Super",
+  roleName: "Super Admin",
+  roleRank: 0,
+  roleProtected: true,
+});
+const admin = member({
+  id: "3",
+  fullName: "Carl Admin",
+  roleName: "Admin",
+  roleRank: 10,
+  department: "Head Office",
+});
 const manager = member({ id: "4", fullName: "Dana Manager", roleRank: 20, department: "Showroom" });
-const sales = member({ id: "5", fullName: "Eli Sales", roleName: "Sales Executive", roleRank: 30, department: "Showroom" });
+const sales = member({
+  id: "5",
+  fullName: "Eli Sales",
+  roleName: "Sales Executive",
+  roleRank: 30,
+  department: "Showroom",
+});
 const roleless = member({ id: "6", fullName: "Fay None", roleId: null, roleName: null, roleRank: null });
 const suspended = member({ id: "7", fullName: "Gus Gone", roleRank: 30, status: "suspended" });
 const left = member({ id: "8", fullName: "Hana Left", roleRank: 30, status: "deactivated" });
@@ -103,10 +133,13 @@ function perms(over: Partial<StaffPermissions>): StaffPermissions {
    FILTER PARSING
 ========================================================= */
 
-check("empty params give the defaults", (() => {
-  const f = parseStaffFilters({});
-  return f.search === "" && f.status === "all" && f.roleId === "all" && f.department === "all";
-})());
+check(
+  "empty params give the defaults",
+  (() => {
+    const f = parseStaffFilters({});
+    return f.search === "" && f.status === "all" && f.roleId === "all" && f.department === "all";
+  })(),
+);
 
 check(
   "an unknown status falls back to all rather than filtering everything out",
@@ -117,12 +150,18 @@ check("a real status is kept", parseStaffFilters({ status: "suspended" }).status
 
 check("an array param takes its first value", parseStaffFilters({ q: ["ali", "bob"] }).search === "ali");
 
-check("search is trimmed and capped", (() => {
-  const f = parseStaffFilters({ q: `   ${"x".repeat(400)}   ` });
-  return f.search.length === 120;
-})());
+check(
+  "search is trimmed and capped",
+  (() => {
+    const f = parseStaffFilters({ q: `   ${"x".repeat(400)}   ` });
+    return f.search.length === 120;
+  })(),
+);
 
-check("a page below one becomes one", parseStaffPage({ page: "0" }) === 1 && parseStaffPage({ page: "-4" }) === 1);
+check(
+  "a page below one becomes one",
+  parseStaffPage({ page: "0" }) === 1 && parseStaffPage({ page: "-4" }) === 1,
+);
 check("a non-numeric page becomes one", parseStaffPage({ page: "two" }) === 1);
 check("a valid page survives", parseStaffPage({ page: "7" }) === 7);
 
@@ -132,16 +171,29 @@ check(
 );
 check("direction only accepts desc", parseStaffSort({ dir: "sideways" }).direction === "asc");
 
-check("a clean list writes a clean URL", (() => {
-  const params = writeStaffFiltersToParams(parseStaffFilters({}), DEFAULT_STAFF_SORT, 1);
-  return params.toString() === "";
-})());
+check(
+  "a clean list writes a clean URL",
+  (() => {
+    const params = writeStaffFiltersToParams(parseStaffFilters({}), DEFAULT_STAFF_SORT, 1);
+    return params.toString() === "";
+  })(),
+);
 
-check("filters round-trip through the URL", (() => {
-  const original = parseStaffFilters({ q: "dana", status: "suspended", role: "r1", department: "Showroom" });
-  const back = parseStaffFilters(Object.fromEntries(writeStaffFiltersToParams(original, DEFAULT_STAFF_SORT, 3)));
-  return JSON.stringify(back) === JSON.stringify(original);
-})());
+check(
+  "filters round-trip through the URL",
+  (() => {
+    const original = parseStaffFilters({
+      q: "dana",
+      status: "suspended",
+      role: "r1",
+      department: "Showroom",
+    });
+    const back = parseStaffFilters(
+      Object.fromEntries(writeStaffFiltersToParams(original, DEFAULT_STAFF_SORT, 3)),
+    );
+    return JSON.stringify(back) === JSON.stringify(original);
+  })(),
+);
 
 check(
   "the active-filter count matches what was set",
@@ -153,22 +205,32 @@ check(
    COUNTING
 ========================================================= */
 
-check("the summary counts each status once", (() => {
-  const s = summariseStaff(ALL);
-  return s.total === 9 && s.active === 6 && s.invited === 1 && s.suspended === 1 && s.deactivated === 1;
-})(), JSON.stringify(summariseStaff(ALL)));
+check(
+  "the summary counts each status once",
+  (() => {
+    const s = summariseStaff(ALL);
+    return s.total === 9 && s.active === 6 && s.invited === 1 && s.suspended === 1 && s.deactivated === 1;
+  })(),
+  JSON.stringify(summariseStaff(ALL)),
+);
 
-check("the four status counts add up to the total", (() => {
-  const s = summariseStaff(ALL);
-  return s.active + s.invited + s.suspended + s.deactivated === s.total;
-})());
+check(
+  "the four status counts add up to the total",
+  (() => {
+    const s = summariseStaff(ALL);
+    return s.active + s.invited + s.suspended + s.deactivated === s.total;
+  })(),
+);
 
 check("someone with no role is counted, and is not a status", summariseStaff(ALL).withoutRole === 1);
 
-check("an empty list summarises to zeros without failing", (() => {
-  const s = summariseStaff([]);
-  return s.total === 0 && s.readFailed === false;
-})());
+check(
+  "an empty list summarises to zeros without failing",
+  (() => {
+    const s = summariseStaff([]);
+    return s.total === 0 && s.readFailed === false;
+  })(),
+);
 
 check(
   "every status in STAFF_STATUSES is counted by the summary",
@@ -186,7 +248,10 @@ check("search matches a name", filterStaff(ALL, parseStaffFilters({ q: "dana" })
 check("search is case-insensitive", filterStaff(ALL, parseStaffFilters({ q: "DANA" })).length === 1);
 check("search matches a staff code", filterStaff(ALL, parseStaffFilters({ q: "000004" })).length === 1);
 check("search matches a department", filterStaff(ALL, parseStaffFilters({ q: "showroom" })).length === 2);
-check("search that matches nothing gives nothing", filterStaff(ALL, parseStaffFilters({ q: "zzz" })).length === 0);
+check(
+  "search that matches nothing gives nothing",
+  filterStaff(ALL, parseStaffFilters({ q: "zzz" })).length === 0,
+);
 
 check(
   "a status filter and a search combine",
@@ -199,21 +264,30 @@ check(
   filterStaff(ALL, parseStaffFilters({ department: "Showroom" })).length === 2,
 );
 
-check("role sorting is by authority, not alphabet", (() => {
-  const names = sortStaff(ALL, { field: "role", direction: "asc" }).map((m) => m.roleName);
-  // Alphabetically "Admin" would precede "Super Admin". By authority it must not.
-  return names[0] === "Super Admin" && names.indexOf("Admin") < names.indexOf("Manager");
-})(), sortStaff(ALL, { field: "role", direction: "asc" }).map((m) => m.roleName).join(" < "));
+check(
+  "role sorting is by authority, not alphabet",
+  (() => {
+    const names = sortStaff(ALL, { field: "role", direction: "asc" }).map((m) => m.roleName);
+    // Alphabetically "Admin" would precede "Super Admin". By authority it must not.
+    return names[0] === "Super Admin" && names.indexOf("Admin") < names.indexOf("Manager");
+  })(),
+  sortStaff(ALL, { field: "role", direction: "asc" })
+    .map((m) => m.roleName)
+    .join(" < "),
+);
 
 check(
   "people with no role sort last by authority, not first",
   sortStaff(ALL, { field: "role", direction: "asc" }).at(-1)?.roleId === null,
 );
 
-check("status sorting puts active first and deactivated last", (() => {
-  const order = sortStaff(ALL, { field: "status", direction: "asc" }).map((m) => m.status);
-  return order[0] === "active" && order.at(-1) === "deactivated";
-})());
+check(
+  "status sorting puts active first and deactivated last",
+  (() => {
+    const order = sortStaff(ALL, { field: "status", direction: "asc" }).map((m) => m.status);
+    return order[0] === "active" && order.at(-1) === "deactivated";
+  })(),
+);
 
 check(
   "sorting does not mutate the caller's array",
@@ -224,10 +298,13 @@ check(
   })(),
 );
 
-check("paging clamps a page past the end", (() => {
-  const p = paginateStaff(ALL, 99, 4);
-  return p.page === 3 && p.rows.length === 1 && p.totalPages === 3 && p.totalItems === 9;
-})());
+check(
+  "paging clamps a page past the end",
+  (() => {
+    const p = paginateStaff(ALL, 99, 4);
+    return p.page === 3 && p.rows.length === 1 && p.totalPages === 3 && p.totalItems === 9;
+  })(),
+);
 
 check("an empty list still reports one page", paginateStaff([], 1, 10).totalPages === 1);
 
@@ -312,7 +389,8 @@ check(
 
 check(
   "an illegal step is refused even with full authority",
-  refusalForStatusChange(perms({ myRank: 0, isProtected: true }), left, "suspended", ALL) === "illegal-transition",
+  refusalForStatusChange(perms({ myRank: 0, isProtected: true }), left, "suspended", ALL) ===
+    "illegal-transition",
 );
 
 /* =========================================================

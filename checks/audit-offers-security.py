@@ -14,7 +14,7 @@ import pathlib
 import re
 import sys
 
-REPO = pathlib.Path("/home/claude/hushlushtechnologies/optimus_megatron_crm")
+REPO = pathlib.Path(__file__).resolve().parent.parent
 
 ACTION_FILES = [
     "app/admin/offers/actions.ts",
@@ -392,7 +392,7 @@ for path in OFFER_SOURCE:
 report("no client file decides a campaign's status", not client_decides, "\n".join(client_decides))
 
 # The database has a sweep function, so expiry does not depend on a visit.
-sql = pathlib.Path("/home/claude/sprint-8/sql/01-phase-2-promotions.sql").read_text()
+sql = (pathlib.Path(__file__).resolve().parent.parent / "sql" / "01-phase-2-promotions.sql").read_text()
 has_sweep = "sweep_promotion_statuses" in sql
 
 report("the database can expire campaigns on its own", has_sweep)
@@ -412,9 +412,7 @@ for path in ACTION_FILES:
 
 report("no action deletes a redemption or ledger row", not deletes, "\n".join(deletes))
 
-append_only_guard = "guard_loyalty_ledger_append_only" in pathlib.Path(
-    "/home/claude/sprint-8/sql/02-phase-3-loyalty.sql"
-).read_text()
+append_only_guard = "guard_loyalty_ledger_append_only" in (pathlib.Path(__file__).resolve().parent.parent / "sql" / "02-phase-3-loyalty.sql").read_text()
 
 report("the database refuses ledger edits regardless of the code", append_only_guard)
 
@@ -444,7 +442,7 @@ print("\n13. Code limits are enforced under a row lock, not in JavaScript")
 # used 52 times and nothing in the log looks wrong. The only fix is a lock
 # the database holds across both, which application code cannot express.
 
-code_sql = pathlib.Path("/home/claude/sprint-8/sql/04-phase-12-code-redemption.sql").read_text()
+code_sql = (pathlib.Path(__file__).resolve().parent.parent / "sql" / "04-phase-12-code-redemption.sql").read_text()
 
 has_redeem = "redeem_promotion_code" in code_sql
 report("a database function owns code redemption", has_redeem)
@@ -500,7 +498,7 @@ report("a reversal cannot be recorded without a reason", keeps_reason)
 print("\n15. The audit trail cannot be written from the client")
 # =====================================================================
 
-activity_sql = pathlib.Path("/home/claude/sprint-8/sql/05-phase-13-promotion-activity.sql").read_text()
+activity_sql = (pathlib.Path(__file__).resolve().parent.parent / "sql" / "05-phase-13-promotion-activity.sql").read_text()
 
 has_select_policy = "promotion_activity_select" in activity_sql
 no_write_policy = not re.search(

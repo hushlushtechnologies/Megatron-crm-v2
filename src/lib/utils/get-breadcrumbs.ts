@@ -7,8 +7,35 @@ export interface Breadcrumb {
 
 // Dynamic route segments with no matching sidebar entry get a friendlier label here.
 const SEGMENT_LABEL_OVERRIDES: Record<string, string> = {
-  new: "Add Car",
   edit: "Edit",
+};
+
+/*
+ * "new" and record ids mean different things in each section, so they are
+ * labelled by the section they sit under (the segment before them).
+ */
+const NEW_LABELS: Record<string, string> = {
+  inventory: "Add Car",
+  customers: "Add Customer",
+  leads: "Add Lead",
+  enquiries: "New Enquiry",
+  "test-drives": "Book Test Drive",
+  sales: "New Deal",
+  reservations: "New Reservation",
+  offers: "New Campaign",
+};
+
+const RECORD_LABELS: Record<string, string> = {
+  inventory: "Vehicle",
+  customers: "Customer",
+  leads: "Lead",
+  enquiries: "Enquiry",
+  "test-drives": "Test Drive",
+  sales: "Deal",
+  reservations: "Reservation",
+  offers: "Campaign",
+  users: "Staff Member",
+  documents: "Document",
 };
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -33,13 +60,16 @@ export function getBreadcrumbs(pathname: string): Breadcrumb[] {
   const crumbs: Breadcrumb[] = [];
 
   let path = "";
-  for (const segment of segments) {
+  segments.forEach((segment, index) => {
     path += `/${segment}`;
+    const parent = segments[index - 1] ?? "";
     const label = UUID_PATTERN.test(segment)
-      ? "Vehicle"
-      : (findNavLabel(path) ?? SEGMENT_LABEL_OVERRIDES[segment] ?? toTitleCase(segment));
+      ? (RECORD_LABELS[parent] ?? "Details")
+      : segment === "new"
+        ? (NEW_LABELS[parent] ?? "New")
+        : (findNavLabel(path) ?? SEGMENT_LABEL_OVERRIDES[segment] ?? toTitleCase(segment));
     crumbs.push({ label, href: path });
-  }
+  });
 
   return crumbs;
 }

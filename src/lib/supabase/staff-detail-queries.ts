@@ -86,6 +86,7 @@ export async function getStaffDetail(profileId: string): Promise<StaffDetail> {
     id: row.id,
     staffCode: row.staff_code,
     fullName: row.full_name?.trim() || row.staff_code || "Unnamed account",
+    nameOnFile: row.full_name?.trim() ?? "",
     email,
     avatarUrl: row.avatar_url,
     roleId: row.role_id,

@@ -1,5 +1,6 @@
 import type { createClient } from "@/src/lib/supabase/server";
 import { parseLeadTagIds, type LeadFilters } from "@/src/lib/utils/lead-filters";
+import { phoneDigitsForSearch } from "@/src/lib/utils/test-drive-list-filters";
 import type { LeadTag, LeadTemperature } from "@/src/lib/types/lead";
 
 type SupabaseServerClient = Awaited<ReturnType<typeof createClient>>;
@@ -121,6 +122,8 @@ export function buildLeadListQuery(supabase: SupabaseServerClient, options: Lead
         `customer_name.ilike.${pattern}`,
         `customer_number.ilike.${pattern}`,
         `customer_phone.ilike.${pattern}`,
+        // Phones are stored as +9715XXXXXXXX: match a local "0559876321" on its digits too.
+        ...(phoneDigitsForSearch(term) ? [`customer_phone.ilike.%${phoneDigitsForSearch(term)}%`] : []),
         `vehicle_title.ilike.${pattern}`,
         `stock_id.ilike.${pattern}`,
         `brand_name.ilike.${pattern}`,

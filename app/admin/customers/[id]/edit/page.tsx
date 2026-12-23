@@ -29,7 +29,7 @@ export default async function EditCustomerPage({ params }: EditCustomerPageProps
   const initialValues: Partial<AddCustomerValues> = {
     first_name: result.customer.first_name,
     last_name: result.customer.last_name,
-    email: result.customer.email,
+    email: result.customer.email ?? "",
     phone: result.customer.phone,
     alternative_phone: result.customer.alternative_phone ?? "",
     location_id: result.customer.location_id ?? "",

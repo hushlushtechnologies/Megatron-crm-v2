@@ -130,12 +130,13 @@ export function LeadTable({
 
     if (result.error) {
       toast.error(result.error);
-      return;
+      return false;
     }
 
     toast.success(result.summary ?? successMessage);
 
     clearSelection();
+    return true;
   };
 
   const columns = getLeadColumns({

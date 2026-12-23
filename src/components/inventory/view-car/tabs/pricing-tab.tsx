@@ -5,7 +5,7 @@ import type { CarPromotionsView } from "@/src/lib/supabase/offer-evaluation";
 import type { CarDetail } from "@/src/lib/types/car-detail";
 
 function formatAED(value: number) {
-  return `AED ${value.toLocaleString()}`;
+  return `AED ${value.toLocaleString("en-AE")}`;
 }
 
 /*

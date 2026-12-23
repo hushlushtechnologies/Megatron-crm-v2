@@ -94,7 +94,7 @@ export function ReportExportMenu() {
         );
       } else {
         toast.success(
-          `Report downloaded${result.count !== null ? ` — ${result.count.toLocaleString()} rows` : ""}.`,
+          `Report downloaded${result.count !== null ? ` — ${result.count.toLocaleString("en-AE")} rows` : ""}.`,
         );
       }
 
@@ -129,14 +129,12 @@ export function ReportExportMenu() {
       >
         <div className="flex flex-col gap-4">
           <p className="text-text-subtle text-xs">
-            Every figure carries its definition and what date it is counted by, so the
-            file can be read on its own. Figures that couldn&apos;t be calculated are
-            marked as such rather than shown as zero.
+            Every figure carries its definition and what date it is counted by, so the file can be read on its
+            own. Figures that couldn&apos;t be calculated are marked as such rather than shown as zero.
           </p>
 
           <p className="text-text-subtle text-xs">
-            Excel gives one sheet per table and keeps Arabic names intact. The PDF is
-            laid out to print.
+            Excel gives one sheet per table and keeps Arabic names intact. The PDF is laid out to print.
           </p>
 
           <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">

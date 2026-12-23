@@ -6,7 +6,7 @@ import {
   interpretCounted,
   type ReportFigure,
 } from "@/src/lib/supabase/report-aggregate";
-import { money, splitCashMovement, sumFils, type Money } from "@/src/lib/utils/report-money";
+import { money, splitCashMovement, sumFils } from "@/src/lib/utils/report-money";
 import { resolveReportRange, type ReportRangeId } from "@/src/lib/utils/report-time";
 import type { ReportFilters } from "@/src/lib/utils/report-filters";
 import {
@@ -63,7 +63,7 @@ type CountResult = { count: number | null; error: { message?: string } | null };
 /** An exact count, or a failure. Never a zero standing in for either. */
 function countFigure(result: CountResult, label: string): ReportFigure<number> {
   if (result.error) {
-    console.error(`overview count "${label}" failed:`, result.error);
+    console.error(`overview count "${label}" failed: ${JSON.stringify(result.error)}`);
     return figureFailed(result.error.message ?? "query failed");
   }
 
@@ -132,22 +132,29 @@ export async function getReportOverview(
    * Test drives are attributed by actual_end_at — when the drive finished —
    * not by when it was booked. A drive booked in October and taken in
    * November is a November drive.
+   *
+   * `actual_end_at` is on the `test_drives` TABLE and not on `test_drive_list`,
+   * so this reads the table (failing before with 42703, which a head-only
+   * count reports with an empty message). Archived drives are left out, as
+   * the list view does.
    */
   let drivesCount = supabase
-    .from("test_drive_list")
+    .from("test_drives")
     .select("id", { count: "exact", head: true })
+    .is("archived_at", null)
     .eq("status", "Completed")
     .not("actual_end_at", "is", null)
     .lt("actual_end_at", toIso);
 
   if (fromIso) drivesCount = drivesCount.gte("actual_end_at", fromIso);
 
+  /* By when the hold was asked for — the view has `requested_at`, not `created_at`. Same as the Operations report. */
   let reservationsCount = supabase
     .from("vehicle_reservation_list")
     .select("id", { count: "exact", head: true })
-    .lt("created_at", toIso);
+    .lt("requested_at", toIso);
 
-  if (fromIso) reservationsCount = reservationsCount.gte("created_at", fromIso);
+  if (fromIso) reservationsCount = reservationsCount.gte("requested_at", fromIso);
 
   /* ---- money: needs the rows, so these can be partial ---- */
 
@@ -241,11 +248,7 @@ export async function getReportOverview(
    * Ids first, then their values from the view. Chunked, because `.in()`
    * becomes a URL and a long period's worth of ids would make one too long.
    */
-  const valueIds = interpretCounted<{ id: string }>(
-    completedValueRes,
-    MONEY_PAGE,
-    "completed deal value",
-  );
+  const valueIds = interpretCounted<{ id: string }>(completedValueRes, MONEY_PAGE, "completed deal value");
 
   const VALUE_IN_CHUNK = 150;
   const valueRows: { total_due: string | number | null }[] = [];
@@ -255,10 +258,7 @@ export async function getReportOverview(
     for (let i = 0; i < valueIds.rows.length; i += VALUE_IN_CHUNK) {
       const ids = valueIds.rows.slice(i, i + VALUE_IN_CHUNK).map((row) => row.id);
 
-      const { data, error } = await supabase
-        .from("sales_deal_list")
-        .select("total_due")
-        .in("id", ids);
+      const { data, error } = await supabase.from("sales_deal_list").select("total_due").in("id", ids);
 
       if (error) {
         console.error('report aggregate "completed deal value" view error:', error);
@@ -297,7 +297,10 @@ export async function getReportOverview(
   return {
     dealsCompleted: countFigure(completedRes, "deals completed"),
     completedValue: figureFrom(valueCounted, (rows) =>
-      money(sumFils(rows, (row) => row.total_due), currency),
+      money(
+        sumFils(rows, (row) => row.total_due),
+        currency,
+      ),
     ),
     collected: movement
       ? figureFrom(paymentsCounted, () => movement.in)
@@ -306,7 +309,10 @@ export async function getReportOverview(
       ? figureFrom(paymentsCounted, () => movement.net)
       : figureFailed(paymentsCounted.error ?? "unavailable"),
     outstanding: figureFrom(outstandingCounted, (rows) =>
-      money(sumFils(rows, (row) => row.balance_due), currency),
+      money(
+        sumFils(rows, (row) => row.balance_due),
+        currency,
+      ),
     ),
     newLeads: countFigure(leadsRes, "new leads"),
     newCustomers: countFigure(customersRes, "new customers"),

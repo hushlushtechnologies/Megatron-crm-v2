@@ -5,11 +5,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Lock } from "lucide-react";
 
 import { useMotion } from "@/src/hooks/use-motion";
-import {
-  SETTINGS_CATEGORIES,
-  resolveSettingsPages,
-  type SettingsPage,
-} from "@/src/lib/types/settings-registry";
+import { SETTINGS_CATEGORIES, resolveSettingsPages } from "@/src/lib/types/settings-registry";
 
 /*
 |--------------------------------------------------------------------------
@@ -48,12 +44,9 @@ export function SettingsOverviewClient({ visibleIds }: SettingsOverviewClientPro
 
   if (categories.length === 0) {
     return (
-      <p
-        role="status"
-        className="surface-card text-body-sm text-text-muted max-w-2xl p-5"
-      >
-        You don&apos;t have permission to view any settings. If you think you should,
-        ask an administrator which areas you need.
+      <p role="status" className="surface-card text-body-sm text-text-muted max-w-2xl p-5">
+        You don&apos;t have permission to view any settings. If you think you should, ask an administrator
+        which areas you need.
       </p>
     );
   }

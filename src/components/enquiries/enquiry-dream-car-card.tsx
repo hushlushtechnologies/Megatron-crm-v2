@@ -89,7 +89,7 @@ export function EnquiryDreamCarCard({
           {details.maxMileageKm === null ? (
             <EnquiryFieldEmpty>No limit given</EnquiryFieldEmpty>
           ) : (
-            `Up to ${details.maxMileageKm.toLocaleString()} km`
+            `Up to ${details.maxMileageKm.toLocaleString("en-AE")} km`
           )}
         </EnquiryField>
 

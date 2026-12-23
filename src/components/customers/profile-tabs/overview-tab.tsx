@@ -26,7 +26,7 @@ export function OverviewTab({ customer }: OverviewTabProps) {
           label="Last Activity"
           value={
             customer.last_activity_at
-              ? new Date(customer.last_activity_at).toLocaleDateString()
+              ? new Date(customer.last_activity_at).toLocaleDateString("en-AE", { timeZone: "Asia/Dubai" })
               : "No activity recorded"
           }
         />

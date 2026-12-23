@@ -32,7 +32,10 @@ export const STAFF_STATUS_DISPLAY: Record<StaffStatus, { label: string; colorHex
 export interface StaffMember {
   id: string;
   staffCode: string | null;
+  /** For display: the name, or the staff code when no name is on file. */
   fullName: string;
+  /** The name actually on file, empty when there is none. Forms edit this. */
+  nameOnFile: string;
   email: string | null;
   avatarUrl: string | null;
   roleId: string | null;

@@ -85,9 +85,12 @@ export function Pagination({
         <p className="text-text-subtle text-[10px] whitespace-nowrap">
           Showing{" "}
           <span className="text-text-primary font-medium tabular-nums">
-            {start.toLocaleString()}–{end.toLocaleString()}
+            {start.toLocaleString("en-AE")}–{end.toLocaleString("en-AE")}
           </span>{" "}
-          of <span className="text-text-primary font-medium tabular-nums">{totalItems.toLocaleString()}</span>{" "}
+          of{" "}
+          <span className="text-text-primary font-medium tabular-nums">
+            {totalItems.toLocaleString("en-AE")}
+          </span>{" "}
           {resultLabel}
         </p>
       </div>

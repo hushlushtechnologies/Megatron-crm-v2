@@ -2,6 +2,7 @@ import { createClient } from "@/src/lib/supabase/server";
 
 import type { CustomerFilters } from "@/src/lib/utils/customer-filters";
 import { parseTagIds } from "@/src/lib/utils/customer-filters";
+import { phoneDigitsForSearch } from "@/src/lib/utils/test-drive-list-filters";
 
 /* =========================================================
    CUSTOMER METRICS
@@ -489,8 +490,16 @@ hint: ${error.hint ?? "none"}`,
   --------------------------------------------------------- */
 
   if (search) {
+    // Phones are stored as +9715XXXXXXXX: "0559876321" also matches on its digits without the leading zero.
+    const phoneDigits = phoneDigitsForSearch(search);
     query = query.or(
-      `full_name.ilike.%${search}%,customer_number.ilike.%${search}%,email.ilike.%${search}%,phone.ilike.%${search}%`,
+      [
+        `full_name.ilike.%${search}%`,
+        `customer_number.ilike.%${search}%`,
+        `email.ilike.%${search}%`,
+        `phone.ilike.%${search}%`,
+        ...(phoneDigits ? [`phone.ilike.%${phoneDigits}%`] : []),
+      ].join(","),
     );
   }
 

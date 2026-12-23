@@ -140,9 +140,7 @@ export function InviteStaffDialog({ open, onClose, roles, myRank, isProtected }:
               Invitation link
             </p>
             <div className="border-border bg-card-hover/40 flex items-start gap-2 rounded-xl border p-2.5">
-              <code className="text-text-primary min-w-0 flex-1 text-[11px] break-all">
-                {issued.link}
-              </code>
+              <code className="text-text-primary min-w-0 flex-1 text-[11px] break-all">{issued.link}</code>
               <Button
                 size="sm"
                 variant="secondary"
@@ -159,6 +157,7 @@ export function InviteStaffDialog({ open, onClose, roles, myRank, isProtected }:
                 day: "numeric",
                 month: "long",
                 year: "numeric",
+                timeZone: "Asia/Dubai",
               })}
               . If it is lost, reissue it from the staff list.
             </p>
@@ -237,14 +236,35 @@ export function InviteStaffDialog({ open, onClose, roles, myRank, isProtected }:
         )}
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Input label="Department" name="department" autoComplete="off" placeholder="Sales" error={fieldErrors.department} />
-          <Input label="Job title" name="jobTitle" autoComplete="off" placeholder="Sales Executive" error={fieldErrors.jobTitle} />
+          <Input
+            label="Department"
+            name="department"
+            autoComplete="off"
+            placeholder="Sales"
+            error={fieldErrors.department}
+          />
+          <Input
+            label="Job title"
+            name="jobTitle"
+            autoComplete="off"
+            placeholder="Sales Executive"
+            error={fieldErrors.jobTitle}
+          />
         </div>
 
-        <Input label="Phone" name="phone" autoComplete="off" placeholder="+971 50 000 0000" error={fieldErrors.phone} />
+        <Input
+          label="Phone"
+          name="phone"
+          autoComplete="off"
+          placeholder="+971 50 000 0000"
+          error={fieldErrors.phone}
+        />
 
         {error && (
-          <p role="alert" className="border-danger/30 bg-danger/[0.04] text-danger rounded-xl border px-3 py-2 text-[12px]">
+          <p
+            role="alert"
+            className="border-danger/30 bg-danger/[0.04] text-danger rounded-xl border px-3 py-2 text-[12px]"
+          >
             {error}
           </p>
         )}

@@ -14,7 +14,7 @@ import re
 import sys
 import pathlib
 
-REPO = pathlib.Path("/home/claude/hushlushtechnologies/optimus_megatron_crm")
+REPO = pathlib.Path(__file__).resolve().parent.parent
 
 SPEC = REPO / "src/lib/types/enquiry-links.ts"
 
@@ -30,7 +30,7 @@ EVIDENCE = {
 }
 
 # The FK columns on `enquiries`, as Phase 1's migration created them.
-MIGRATION = pathlib.Path("/home/claude/sprint-7-batch-1/sql/01-phase-1-migration.sql")
+MIGRATION = (pathlib.Path(__file__).resolve().parent.parent / "sql" / "01-phase-1-migration.sql")
 
 
 def spec_entries() -> list[dict]:

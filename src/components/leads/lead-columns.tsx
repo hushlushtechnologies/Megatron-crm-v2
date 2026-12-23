@@ -133,7 +133,7 @@ export function getLeadColumns({
       cell: (ctx) => {
         const value = ctx.getValue();
 
-        return value ? new Date(value).toLocaleString() : "—";
+        return value ? new Date(value).toLocaleString("en-AE", { timeZone: "Asia/Dubai" }) : "—";
       },
     }),
 

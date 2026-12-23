@@ -320,20 +320,17 @@ export function OfferTargetPicker({
   const [counting, setCounting] = useState(true);
 
   const idsFor = useCallback(
-    (kind: TargetKind) => new Set(value.filter((item) => item.targetKind === kind).map((item) => item.targetId)),
+    (kind: TargetKind) =>
+      new Set(value.filter((item) => item.targetKind === kind).map((item) => item.targetId)),
     [value],
   );
 
   const toggle = (targetKind: TargetKind, targetId: string) => {
-    const exists = value.some(
-      (item) => item.targetKind === targetKind && item.targetId === targetId,
-    );
+    const exists = value.some((item) => item.targetKind === targetKind && item.targetId === targetId);
 
     onChange(
       exists
-        ? value.filter(
-            (item) => !(item.targetKind === targetKind && item.targetId === targetId),
-          )
+        ? value.filter((item) => !(item.targetKind === targetKind && item.targetId === targetId))
         : [...value, { targetKind, targetId }],
     );
   };
@@ -386,9 +383,8 @@ export function OfferTargetPicker({
 
       <div className="flex flex-col gap-2">
         <p className="text-body-sm text-text-muted">
-          Leave everything untouched to cover all stock, or narrow it below. A vehicle qualifies if
-          it matches <strong className="text-text-primary font-medium">any one</strong> of the things
-          you pick.
+          Leave everything untouched to cover all stock, or narrow it below. A vehicle qualifies if it matches{" "}
+          <strong className="text-text-primary font-medium">any one</strong> of the things you pick.
         </p>
 
         <div className="flex flex-wrap gap-2">
@@ -463,11 +459,7 @@ export function OfferTargetPicker({
             </div>
 
             {scope.kind === "car" ? (
-              <CarPicker
-                selected={value}
-                onToggle={(id) => toggle("car", id)}
-                disabled={disabled}
-              />
+              <CarPicker selected={value} onToggle={(id) => toggle("car", id)} disabled={disabled} />
             ) : (
               <TickList
                 items={
@@ -516,15 +508,14 @@ export function OfferTargetPicker({
             </p>
           ) : count === null ? (
             <p className="text-body-sm text-text-muted">
-              The vehicle count couldn&apos;t be worked out. The targeting is still saved as you set
-              it.
+              The vehicle count couldn&apos;t be worked out. The targeting is still saved as you set it.
             </p>
           ) : isEverything ? (
             <>
               <p className="text-body-sm text-text-primary">
                 Covers{" "}
                 <strong className="font-semibold tabular-nums">
-                  all {count.total.toLocaleString()}
+                  all {count.total.toLocaleString("en-AE")}
                 </strong>{" "}
                 {count.total === 1 ? "vehicle" : "vehicles"} in stock.
               </p>
@@ -538,8 +529,8 @@ export function OfferTargetPicker({
                 This targeting matches no vehicles in stock.
               </p>
               <p className="text-text-subtle mt-0.5 text-xs">
-                The campaign would publish and then do nothing. Worth checking before it goes live —
-                unless the stock is on its way.
+                The campaign would publish and then do nothing. Worth checking before it goes live — unless
+                the stock is on its way.
               </p>
             </>
           ) : (
@@ -547,14 +538,14 @@ export function OfferTargetPicker({
               <p className="text-body-sm text-text-primary">
                 Covers{" "}
                 <strong className="font-semibold tabular-nums">
-                  {count.matched.toLocaleString()}
+                  {count.matched.toLocaleString("en-AE")}
                 </strong>{" "}
-                of {count.total.toLocaleString()} {count.total === 1 ? "vehicle" : "vehicles"} in
+                of {count.total.toLocaleString("en-AE")} {count.total === 1 ? "vehicle" : "vehicles"} in
                 stock.
               </p>
               <p className="text-text-subtle mt-0.5 text-xs">
-                Counted now. It changes as stock arrives and sells — the campaign isn&apos;t pinned
-                to these {count.matched.toLocaleString()}.
+                Counted now. It changes as stock arrives and sells — the campaign isn&apos;t pinned to these{" "}
+                {count.matched.toLocaleString("en-AE")}.
               </p>
             </>
           )}

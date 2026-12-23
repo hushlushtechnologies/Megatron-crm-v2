@@ -202,19 +202,17 @@ export function LoyaltyTab({
       <section className="surface-card flex flex-col gap-4 p-5" aria-label="Points balance">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-text-subtle text-xs font-medium tracking-wide uppercase">
-              Available to spend
-            </p>
+            <p className="text-text-subtle text-xs font-medium tracking-wide uppercase">Available to spend</p>
 
             <p className="text-text-primary mt-1 text-3xl font-semibold tabular-nums">
-              {wallet.spendablePoints.toLocaleString()}
+              {wallet.spendablePoints.toLocaleString("en-AE")}
             </p>
 
             {/* The sum, when a hold makes the headline differ from the balance. */}
             {wallet.reservedPoints > 0 && (
               <p className="text-body-sm text-text-muted mt-1">
-                {wallet.availablePoints.toLocaleString()} on the books, less{" "}
-                {wallet.reservedPoints.toLocaleString()} held against a deal.
+                {wallet.availablePoints.toLocaleString("en-AE")} on the books, less{" "}
+                {wallet.reservedPoints.toLocaleString("en-AE")} held against a deal.
               </p>
             )}
           </div>
@@ -266,10 +264,10 @@ export function LoyaltyTab({
           >
             <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-400" aria-hidden="true" />
             <span>
-              The stored balance ({wallet.availablePoints.toLocaleString()}) doesn&apos;t match the
-              ledger ({wallet.ledgerSum.toLocaleString()}). The ledger is the record that counts.
-              Someone should run <code className="font-mono text-xs">rebuild_loyalty_wallet</code>{" "}
-              for this customer.
+              The stored balance ({wallet.availablePoints.toLocaleString("en-AE")}) doesn&apos;t match the
+              ledger ({wallet.ledgerSum.toLocaleString("en-AE")}). The ledger is the record that counts.
+              Someone should run <code className="font-mono text-xs">rebuild_loyalty_wallet</code> for this
+              customer.
             </span>
           </p>
         )}
@@ -287,8 +285,8 @@ export function LoyaltyTab({
           </h3>
 
           <p className="text-body-sm text-text-muted">
-            These points are promised but not yet spent. They come back automatically if the deal
-            doesn&apos;t complete.
+            These points are promised but not yet spent. They come back automatically if the deal doesn&apos;t
+            complete.
           </p>
 
           <ul className="border-border divide-border divide-y rounded-lg border">
@@ -302,12 +300,10 @@ export function LoyaltyTab({
                 </Link>
 
                 <span className="text-body-sm text-text-primary font-medium tabular-nums">
-                  {hold.points.toLocaleString()} points
+                  {hold.points.toLocaleString("en-AE")} points
                 </span>
 
-                <span className="text-text-subtle text-xs">
-                  frees up {formatDay(hold.expiresAt)}
-                </span>
+                <span className="text-text-subtle text-xs">frees up {formatDay(hold.expiresAt)}</span>
               </li>
             ))}
           </ul>
@@ -325,14 +321,14 @@ export function LoyaltyTab({
         >
           <h3 className="text-body text-text-primary flex items-center gap-2 font-medium">
             <Hourglass className="size-4 text-amber-400" aria-hidden="true" />
-            {wallet.expiringSoonTotal.toLocaleString()} points expiring within 60 days
+            {wallet.expiringSoonTotal.toLocaleString("en-AE")} points expiring within 60 days
           </h3>
 
           <ul className="flex flex-col gap-1">
             {wallet.expiringSoon.map((batch, index) => (
               <li key={index} className="text-body-sm text-text-muted">
                 <strong className="text-text-primary font-medium tabular-nums">
-                  {batch.points.toLocaleString()}
+                  {batch.points.toLocaleString("en-AE")}
                 </strong>{" "}
                 on {formatDay(batch.expiresAt)}
               </li>
@@ -340,8 +336,7 @@ export function LoyaltyTab({
           </ul>
 
           <p className="text-text-subtle text-xs">
-            Expiry takes the oldest points first, and only counts points that haven&apos;t already
-            been spent.
+            Expiry takes the oldest points first, and only counts points that haven&apos;t already been spent.
           </p>
         </section>
       )}
@@ -366,9 +361,7 @@ export function LoyaltyTab({
         )}
 
         {wallet.entries.length >= 100 && (
-          <p className="text-text-subtle text-xs">
-            Showing the 100 most recent movements.
-          </p>
+          <p className="text-text-subtle text-xs">Showing the 100 most recent movements.</p>
         )}
       </section>
 
@@ -407,13 +400,7 @@ const OFFER_STATUS_TONE = {
   cancelled: "danger",
 } as const;
 
-function OffersSections({
-  offers,
-  customerId,
-}: {
-  offers: CustomerOffersView | null;
-  customerId: string;
-}) {
+function OffersSections({ offers, customerId }: { offers: CustomerOffersView | null; customerId: string }) {
   if (!offers) return null;
 
   const live = offers.personalOffers.filter((offer) => offer.status === "active");
@@ -458,9 +445,7 @@ function OffersSections({
                     </p>
                   )}
 
-                  {offer.notes && (
-                    <p className="text-body-sm text-text-muted mt-0.5">{offer.notes}</p>
-                  )}
+                  {offer.notes && <p className="text-body-sm text-text-muted mt-0.5">{offer.notes}</p>}
                 </div>
 
                 <Badge status={OFFER_STATUS_TONE[offer.status]} className="shrink-0">
@@ -518,18 +503,14 @@ function OffersSections({
                   )}
 
                   {item.status === "reversed" && item.reversalReason && (
-                    <p className="text-body-sm text-text-muted mt-0.5">
-                      Reversed: {item.reversalReason}
-                    </p>
+                    <p className="text-body-sm text-text-muted mt-0.5">Reversed: {item.reversalReason}</p>
                   )}
                 </div>
 
                 <span
                   className={cn(
                     "text-body-sm shrink-0 font-semibold tabular-nums",
-                    item.status === "reversed"
-                      ? "text-text-subtle line-through"
-                      : "text-text-primary",
+                    item.status === "reversed" ? "text-text-subtle line-through" : "text-text-primary",
                   )}
                 >
                   {formatFils(BigInt(item.discountFils))}
@@ -563,7 +544,7 @@ function Figure({ label, value }: { label: string; value: number }) {
     <div>
       <dt className="text-text-subtle text-xs">{label}</dt>
       <dd className="text-body text-text-primary font-medium tabular-nums">
-        {value.toLocaleString()}
+        {value.toLocaleString("en-AE")}
       </dd>
     </div>
   );
@@ -584,9 +565,7 @@ function LedgerRow({ entry }: { entry: LoyaltyLedgerEntry }) {
             {ENTRY_LABELS[entry.entryType] ?? entry.entryType}
           </span>
 
-          <span className="text-text-subtle text-xs">
-            from {SOURCE_LABELS[entry.source] ?? entry.source}
-          </span>
+          <span className="text-text-subtle text-xs">from {SOURCE_LABELS[entry.source] ?? entry.source}</span>
 
           {entry.dealId && (
             <Link
@@ -598,9 +577,7 @@ function LedgerRow({ entry }: { entry: LoyaltyLedgerEntry }) {
           )}
         </div>
 
-        {entry.reason && (
-          <p className="text-body-sm text-text-muted mt-0.5">{entry.reason}</p>
-        )}
+        {entry.reason && <p className="text-body-sm text-text-muted mt-0.5">{entry.reason}</p>}
 
         <p className="text-text-subtle mt-0.5 text-xs">
           {formatDateTimeFull(entry.createdAt)}
@@ -609,8 +586,8 @@ function LedgerRow({ entry }: { entry: LoyaltyLedgerEntry }) {
 
         {partlyUsed && (
           <p className="text-text-subtle mt-0.5 text-xs">
-            {entry.consumedPoints.toLocaleString()} of these have been used — {left.toLocaleString()}{" "}
-            still live
+            {entry.consumedPoints.toLocaleString("en-AE")} of these have been used —{" "}
+            {left.toLocaleString("en-AE")} still live
           </p>
         )}
 
@@ -634,7 +611,7 @@ function LedgerRow({ entry }: { entry: LoyaltyLedgerEntry }) {
           <ArrowDownRight className="mr-1 inline size-3.5" aria-hidden="true" />
         )}
         {positive ? "+" : ""}
-        {entry.points.toLocaleString()}
+        {entry.points.toLocaleString("en-AE")}
       </span>
     </li>
   );
@@ -685,7 +662,7 @@ function AdjustDialog({
       <div className="flex flex-col gap-4">
         <p className="text-body-sm text-text-muted">
           {mode === "remove"
-            ? `Taking points from ${customerName}. They have ${spendable.toLocaleString()} available.`
+            ? `Taking points from ${customerName}. They have ${spendable.toLocaleString("en-AE")} available.`
             : `Granting points to ${customerName}. These expire on the same schedule as earned points.`}
         </p>
 
@@ -732,8 +709,7 @@ function AdjustDialog({
 
         <p className="text-body-sm text-text-muted flex items-start gap-2">
           <Coins className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          This is recorded against your name and cannot be undone — only offset by another
-          adjustment.
+          This is recorded against your name and cannot be undone — only offset by another adjustment.
         </p>
 
         <div className="flex justify-end gap-2">

@@ -75,6 +75,17 @@ export function describeReservationContext(
     else warnings.push(`${text} A request can be made, but it can't be confirmed until that hold ends.`);
   }
 
+  /*
+   * The car's inventory status says Reserved, but no deal or reservation holds
+   * it — the status was set by hand on the vehicle form. Say so rather than
+   * letting a second customer's hold go through without a word.
+   */
+  if (heldBy.length === 0 && !vehicle?.is_sold && vehicle?.status_name?.toLowerCase() === "reserved") {
+    warnings.push(
+      "This vehicle is marked Reserved in inventory, but no reservation or deal holds it. Check with the team before holding it for someone else.",
+    );
+  }
+
   if (context.customerOpenDealNumber) {
     notes.push(
       `This customer already has an open deal on this vehicle (${context.customerOpenDealNumber}). Turning the reservation into a deal will link it to that deal.`,

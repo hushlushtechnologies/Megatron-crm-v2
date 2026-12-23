@@ -153,7 +153,16 @@ export async function createReservationAction(input: unknown): Promise<CreateRes
   const messages = describeReservationContext(context, vehicle, v.mode === "confirm");
   if (messages.blockers.length > 0) return { error: messages.blockers[0] };
 
-  // 5. Save, in one step.
+  // 5. Save.
+  //
+  // `create_vehicle_reservation` has no parameter for a deposit waiver, so a hold that waives the
+  // deposit used to be refused every time, whatever reason was typed. When there is a waiver
+  // reason, the reservation is created as a request and then confirmed through
+  // `transition_vehicle_reservation` — the same call the "Confirm and hold" dialog uses, which does
+  // take the reason and records the deposit as waived.
+  const waiveReason = v.waiveReason.trim();
+  const confirmWithWaiver = v.mode === "confirm" && waiveReason.length > 0;
+
   const { data, error } = await supabase.rpc("create_vehicle_reservation", {
     p_customer_id: v.customerId,
     p_car_id: v.carId,
@@ -161,8 +170,8 @@ export async function createReservationAction(input: unknown): Promise<CreateRes
     p_lead_id: v.leadId,
     p_owner_id: v.ownerId,
     p_source: v.source,
-    p_confirm: v.mode === "confirm",
-    p_days: v.mode === "confirm" ? v.days : null,
+    p_confirm: v.mode === "confirm" && !confirmWithWaiver,
+    p_days: v.mode === "confirm" && !confirmWithWaiver ? v.days : null,
     p_notes: v.notes,
   });
 
@@ -174,6 +183,38 @@ export async function createReservationAction(input: unknown): Promise<CreateRes
   const row = (Array.isArray(data) ? data[0] : data) as CreatedRow | undefined;
 
   revalidatePath("/admin/reservations");
+
+  if (confirmWithWaiver && row?.out_id) {
+    const { data: created, error: readError } = await supabase
+      .from("vehicle_reservation_list")
+      .select("updated_at")
+      .eq("id", row.out_id)
+      .maybeSingle();
+
+    const { error: confirmError } =
+      readError || !created
+        ? { error: readError ?? { message: "reservation not found after create" } }
+        : await supabase.rpc("transition_vehicle_reservation", {
+            p_id: row.out_id,
+            p_action: "confirm",
+            p_expected_updated_at: (created as { updated_at: string }).updated_at,
+            p_reason: waiveReason,
+            p_days: v.days,
+          });
+
+    if (confirmError) {
+      console.error("createReservationAction confirm-with-waiver error:", confirmError);
+      // The request itself was saved. Say so, so it is confirmed from its page rather than created twice.
+      return {
+        error: `The reservation was saved as a request (${row.out_number ?? "new"}), but it couldn't be confirmed: ${mapSalesDbError(confirmError)} Open it and use "Confirm and hold".`,
+        reservationId: row.out_id,
+        reservationNumber: row.out_number,
+      };
+    }
+
+    revalidatePath(`/admin/reservations/${row.out_id}`);
+  }
+
   return { error: null, reservationId: row?.out_id, reservationNumber: row?.out_number };
 }
 

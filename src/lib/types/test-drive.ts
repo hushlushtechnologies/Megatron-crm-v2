@@ -286,6 +286,8 @@ export interface TestDriveVehicleOption {
   status_name: string | null;
   /** Sold vehicles can't be booked for a test drive. */
   is_sold: boolean;
+  /** Not yet published on the website. Can still be reserved or sold, with a note. */
+  is_draft?: boolean;
 }
 
 export interface TestDriveLeadOption {

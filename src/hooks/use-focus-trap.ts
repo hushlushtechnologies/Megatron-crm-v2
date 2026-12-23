@@ -34,15 +34,27 @@ export function useFocusTrap(
       visibleFocusables(container)[0]?.focus();
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        // An open dropdown (such as the vehicle search) closes itself first.
-        const active = document.activeElement;
-        if (active instanceof HTMLElement && active.getAttribute("aria-expanded") === "true") return;
-        escapeRef.current?.();
-        return;
-      }
+    /*
+     * Escape is listened for on the document, not just the panel: if focus has
+     * slipped out of the dialog (a click on the backdrop, a toast, the page
+     * behind), Escape should still close it. Only the topmost open dialog
+     * answers, so a confirm opened over another dialog closes on its own.
+     */
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      // An open dropdown (such as the vehicle search) closes itself first.
+      const active = document.activeElement;
+      if (active instanceof HTMLElement && active.getAttribute("aria-expanded") === "true") return;
+      const dialogs = document.querySelectorAll(
+        '[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]',
+      );
+      const topmost = dialogs[dialogs.length - 1];
+      if (topmost && topmost !== container && !container.contains(topmost)) return;
+      event.preventDefault();
+      escapeRef.current?.();
+    };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
 
       const focusables = visibleFocusables(container);
@@ -68,9 +80,11 @@ export function useFocusTrap(
     };
 
     container.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleEscape);
 
     return () => {
       container.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleEscape);
       if (previouslyFocused?.isConnected) previouslyFocused.focus();
     };
   }, [isActive, containerRef]);

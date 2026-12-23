@@ -350,8 +350,8 @@ export function AddCustomerForm({
           <Input
             label="Email address"
             type="email"
-            required
             autoComplete="email"
+            hint="Optional. Needed only if the customer gets a login account."
             placeholder="name@example.com"
             {...register("email")}
             error={errors.email?.message}

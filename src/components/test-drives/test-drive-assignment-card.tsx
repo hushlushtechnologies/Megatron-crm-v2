@@ -48,7 +48,7 @@ export function TestDriveAssignmentCard({
               size="sm"
               onClick={onViewHistory}
             >
-              <History className="size-4" />
+              <History className="size-4" aria-hidden="true" />
             </IconButton>
           </Tooltip>
         )}

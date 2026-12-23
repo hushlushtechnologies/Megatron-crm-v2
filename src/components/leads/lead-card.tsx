@@ -145,7 +145,7 @@ export const LeadCard = memo(function LeadCard({
               "inline-flex min-w-0 items-center gap-1 truncate text-[10px] font-medium",
               overdue ? "text-danger" : "text-text-muted",
             )}
-            title={validFollowUp.toLocaleString()}
+            title={validFollowUp.toLocaleString("en-AE", { timeZone: "Asia/Dubai" })}
           >
             {overdue ? <AlertTriangle className="size-3 shrink-0" /> : <Clock3 className="size-3 shrink-0" />}
             <span className="truncate">

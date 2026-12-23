@@ -1,3 +1,4 @@
+import { NumberInputWheelGuard } from "@/src/components/shared/number-input-wheel-guard";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { MotionConfig } from "motion/react";
@@ -69,6 +70,7 @@ export default function RootLayout({
           <MotionConfig reducedMotion="user">
             {children}
             <ToastProvider />
+            <NumberInputWheelGuard />
           </MotionConfig>
         </ThemeProvider>
       </body>

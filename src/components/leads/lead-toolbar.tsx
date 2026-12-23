@@ -451,7 +451,7 @@ export function LeadToolbar({ resultCount, filterLookups, showArchivedToggle = t
 
               <span className="text-text-subtle text-[10px] whitespace-nowrap">
                 <strong className="text-text-primary font-semibold tabular-nums">
-                  {resultCount.toLocaleString()}
+                  {resultCount.toLocaleString("en-AE")}
                 </strong>{" "}
                 {resultCount === 1 ? "lead" : "leads"}
               </span>

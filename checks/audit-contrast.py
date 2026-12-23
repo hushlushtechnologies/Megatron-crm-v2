@@ -8,7 +8,7 @@ large text and for the boundary of a UI component.
 """
 import re, sys, pathlib
 
-CSS = pathlib.Path("/home/claude/hushlushtechnologies/optimus_megatron_crm/app/globals.css").read_text()
+CSS = (pathlib.Path(__file__).resolve().parent.parent / "app/globals.css").read_text()
 
 def tokens(block: str) -> dict[str, str]:
     return {m.group(1): m.group(2) for m in re.finditer(r"--omc-([a-z-]+):\s*(#[0-9a-fA-F]{6})", block)}

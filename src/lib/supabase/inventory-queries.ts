@@ -126,14 +126,26 @@ export async function getInventoryMetrics(): Promise<InventoryMetrics> {
    * which is why the fallback carries `error: null` explicitly and the results
    * are checked below.
    */
-  const countFor = (statusId: string | undefined, column: string) =>
-    statusId
-      ? supabase
-          .from("cars")
-          .select("*", { count: "exact", head: true })
-          .is("archived_at", null)
-          .eq(column, statusId)
-      : Promise.resolve({ count: 0, error: null });
+  const countFor = (statusId: string | undefined, column: string) => {
+    if (!statusId) return Promise.resolve({ count: 0, error: null });
+
+    let query = supabase
+      .from("cars")
+      .select("*", { count: "exact", head: true })
+      .is("archived_at", null)
+      .eq(column, statusId);
+
+    /*
+     * A draft is counted once, under Draft. Before, an unpublished car was
+     * also counted under its stock status, so Available + Reserved + Sold +
+     * Coming Soon + Draft came to more than Total Cars.
+     */
+    if (column === "availability_status_id" && draftId) {
+      query = query.or(`publishing_status_id.is.null,publishing_status_id.neq.${draftId}`);
+    }
+
+    return query;
+  };
 
   const [totalRes, availableRes, reservedRes, soldRes, comingSoonRes, draftRes] = await Promise.all([
     supabase.from("cars").select("*", { count: "exact", head: true }).is("archived_at", null),

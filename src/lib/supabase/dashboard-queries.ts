@@ -927,7 +927,6 @@ export async function getDashboardData(): Promise<DashboardData> {
 
   const customerSeries = months.map((month) => customersByMonth.counts.get(month.key) ?? 0);
   const customersThisMonth = customerSeries[customerSeries.length - 1] ?? 0;
-  const customersLastMonth = customerSeries[customerSeries.length - 2] ?? 0;
 
   /* ---- Pending work ---- */
 
@@ -976,7 +975,15 @@ export async function getDashboardData(): Promise<DashboardData> {
       id: "customers",
       label: "Total Customers",
       value: totalCustomers.count ?? 0,
-      change: percentChange(customersThisMonth, customersLastMonth),
+      /*
+       * Growth of the TOTAL shown on the card: total now vs the total at the end
+       * of last month. It used to compare new customers this month with new
+       * customers last month, which put "-88.9%" beside a total that had grown.
+       */
+      change:
+        totalCustomers.count === null || totalCustomers.count === undefined
+          ? null
+          : percentChange(totalCustomers.count, totalCustomers.count - customersThisMonth),
       changeKind: "percent",
       trend: customerSeries,
       failed: customersFailed,

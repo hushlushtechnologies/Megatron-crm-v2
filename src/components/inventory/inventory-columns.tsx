@@ -26,7 +26,7 @@ export type { InventoryCarRow };
 const columnHelper = createColumnHelper<InventoryCarRow>();
 
 function formatAED(value: number | null) {
-  return value === null ? "—" : `AED ${value.toLocaleString()}`;
+  return value === null ? "—" : `AED ${value.toLocaleString("en-AE")}`;
 }
 
 interface InventoryColumnActions {
@@ -116,7 +116,7 @@ export function getInventoryColumns({
       id: "mileage",
       header: "Mileage",
       enableSorting: false,
-      cell: (ctx) => (ctx.getValue() !== null ? `${ctx.getValue()!.toLocaleString()} km` : "—"),
+      cell: (ctx) => (ctx.getValue() !== null ? `${ctx.getValue()!.toLocaleString("en-AE")} km` : "—"),
     }),
     columnHelper.accessor((row) => row.location?.name, {
       id: "location",

@@ -97,9 +97,7 @@ export function DealPointsPanel({
    * does, so the preview and the server agree.
    */
   const worthFils =
-    view?.pointsPerAed && hasWanted
-      ? BigInt(Math.floor((wanted * 100) / view.pointsPerAed))
-      : 0n;
+    view?.pointsPerAed && hasWanted ? BigInt(Math.floor((wanted * 100) / view.pointsPerAed)) : 0n;
 
   const combinedFils = manualFils + worthFils;
   const newTotalFils = proposedFils === null ? null : proposedFils - combinedFils;
@@ -111,15 +109,15 @@ export function DealPointsPanel({
     if (view.spendablePoints === null) return "This customer has no loyalty wallet yet.";
 
     if (wanted > view.spendablePoints) {
-      return `Only ${view.spendablePoints.toLocaleString()} points are available to spend.`;
+      return `Only ${view.spendablePoints.toLocaleString("en-AE")} points are available to spend.`;
     }
 
     if (view.minRedeem !== null && wanted < view.minRedeem) {
-      return `The minimum redemption is ${view.minRedeem.toLocaleString()} points.`;
+      return `The minimum redemption is ${view.minRedeem.toLocaleString("en-AE")} points.`;
     }
 
     if (view.maxRedeem !== null && wanted > view.maxRedeem) {
-      return `The maximum redemption is ${view.maxRedeem.toLocaleString()} points per deal.`;
+      return `The maximum redemption is ${view.maxRedeem.toLocaleString("en-AE")} points per deal.`;
     }
 
     if (view.dealCeilingFils !== null && worthFils > BigInt(view.dealCeilingFils)) {
@@ -150,7 +148,7 @@ export function DealPointsPanel({
 
       toast.success(
         result.appliedFils
-          ? `${wanted.toLocaleString()} points redeemed — ${formatFils(BigInt(result.appliedFils))} off.`
+          ? `${wanted.toLocaleString("en-AE")} points redeemed — ${formatFils(BigInt(result.appliedFils))} off.`
           : "Points redeemed.",
       );
 
@@ -213,7 +211,7 @@ export function DealPointsPanel({
           <p className="text-body-sm text-text-muted mt-0.5">
             {view?.spendablePoints === null
               ? "This customer has no points yet."
-              : `${view?.spendablePoints.toLocaleString()} points available to spend.`}
+              : `${view?.spendablePoints.toLocaleString("en-AE")} points available to spend.`}
           </p>
         )}
       </div>
@@ -229,8 +227,7 @@ export function DealPointsPanel({
 
       {view && view.alreadyRedeemed > 0 && (
         <p className="text-body-sm text-text-muted rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-2.5">
-          {view.alreadyRedeemed.toLocaleString()} points have already been redeemed against this
-          deal.
+          {view.alreadyRedeemed.toLocaleString("en-AE")} points have already been redeemed against this deal.
         </p>
       )}
 
@@ -241,8 +238,8 @@ export function DealPointsPanel({
           <p className="text-body-sm text-text-primary flex items-start gap-2">
             <Lock className="mt-0.5 size-4 shrink-0 text-amber-400" aria-hidden="true" />
             <span>
-              {view.existingHold.points.toLocaleString()} points are held against this deal but not
-              yet spent. The discount may already be on the deal — check the pricing above.
+              {view.existingHold.points.toLocaleString("en-AE")} points are held against this deal but not yet
+              spent. The discount may already be on the deal — check the pricing above.
             </span>
           </p>
 
@@ -270,9 +267,9 @@ export function DealPointsPanel({
             error={problem ?? undefined}
             hint={
               view.minRedeem !== null || view.maxRedeem !== null
-                ? `${view.minRedeem !== null ? `Minimum ${view.minRedeem.toLocaleString()}` : ""}${
+                ? `${view.minRedeem !== null ? `Minimum ${view.minRedeem.toLocaleString("en-AE")}` : ""}${
                     view.minRedeem !== null && view.maxRedeem !== null ? ", " : ""
-                  }${view.maxRedeem !== null ? `maximum ${view.maxRedeem.toLocaleString()}` : ""}.`
+                  }${view.maxRedeem !== null ? `maximum ${view.maxRedeem.toLocaleString("en-AE")}` : ""}.`
                 : undefined
             }
           />
@@ -307,15 +304,15 @@ export function DealPointsPanel({
               <div>
                 <dt className="text-text-subtle text-xs">Points left</dt>
                 <dd className="text-body-sm text-text-primary font-medium tabular-nums">
-                  {(view.spendablePoints - wanted).toLocaleString()}
+                  {(view.spendablePoints - wanted).toLocaleString("en-AE")}
                 </dd>
               </div>
             </dl>
           )}
 
           <p className="text-text-subtle text-xs">
-            Before fees and VAT — the deal&apos;s own figures are above. The discount counts
-            towards the approval threshold like any other.
+            Before fees and VAT — the deal&apos;s own figures are above. The discount counts towards the
+            approval threshold like any other.
           </p>
 
           <div>
@@ -335,7 +332,7 @@ export function DealPointsPanel({
         isOpen={confirming}
         onClose={() => setConfirming(false)}
         onConfirm={() => void apply()}
-        title={`Redeem ${wanted.toLocaleString()} points?`}
+        title={`Redeem ${wanted.toLocaleString("en-AE")} points?`}
         description={
           manualFils > 0n
             ? `${formatFils(manualFils)} manual + ${formatFils(worthFils)} from points = ${formatFils(combinedFils)} off. The points are held, the discount is applied, and then the points are spent — if any step fails the points are given back.`

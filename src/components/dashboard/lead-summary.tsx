@@ -117,7 +117,7 @@ export function LeadSummary({ data: leadSummary }: { data: LeadSourceCount[] }) 
 
             <div>
               <p className="text-text-primary text-[12px] font-semibold tabular-nums">
-                {total.toLocaleString()}
+                {total.toLocaleString("en-AE")}
               </p>
 
               <p className="text-text-subtle text-[9px]">Total leads</p>

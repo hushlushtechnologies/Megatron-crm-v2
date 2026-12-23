@@ -18,6 +18,7 @@ import {
 } from "@/src/lib/supabase/offer-queries";
 import { shapeRuleValue } from "@/src/lib/utils/offer-rule-values";
 import { toFils } from "@/src/lib/utils/sales-money";
+import { slugify } from "@/src/lib/utils/slugify";
 import {
   archiveOfferSchema,
   assignOfferSchema,
@@ -125,7 +126,7 @@ export async function upsertPromotionAction(input: unknown): Promise<CreateResul
     const { error } = await start.supabase.from("promotions").update(row).eq("id", v.id);
 
     if (error) {
-      console.error("upsertPromotionAction update error:", error);
+      console.error(`upsertPromotionAction update error: ${JSON.stringify(error)}`);
       return { error: messageFor(error) };
     }
 
@@ -140,12 +141,12 @@ export async function upsertPromotionAction(input: unknown): Promise<CreateResul
 
   const { data, error } = await start.supabase
     .from("promotions")
-    .insert({ ...row, created_by: start.userId })
+    .insert({ ...row, slug: newPromotionSlug(v.name), created_by: start.userId })
     .select("id")
     .single();
 
   if (error || !data) {
-    console.error("upsertPromotionAction insert error:", error);
+    console.error(`upsertPromotionAction insert error: ${JSON.stringify(error)}`);
     return { error: messageFor(error) };
   }
 
@@ -166,6 +167,17 @@ export async function upsertPromotionAction(input: unknown): Promise<CreateResul
 
   refresh(id);
   return { error: null, id };
+}
+
+/*
+ * `promotions.slug` is NOT NULL — a column from the original lookup table that
+ * the campaign form never set, so every new campaign was refused (23502). It is
+ * set once, on create, from the name plus a short suffix so two campaigns with
+ * the same name never collide; edits leave it alone.
+ */
+function newPromotionSlug(name: string): string {
+  const base = slugify(name).slice(0, 60) || "campaign";
+  return `${base}-${crypto.randomUUID().slice(0, 6)}`;
 }
 
 /** A readable message for the constraint names this table can raise. */

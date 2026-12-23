@@ -260,3 +260,21 @@ export function computeDealPricing(input: {
 export function formatBasisPoints(bps: number): string {
   return `${(bps / 100).toFixed(2)}%`;
 }
+
+/*
+ * How far a proposed price sits ABOVE the listed price, as a whole percentage,
+ * when it is far enough to look like a typing slip (an extra zero). Null when
+ * it is close to the listed price, below it, or either price is missing.
+ *
+ * The form already says when a price is below the listed price; a deal was
+ * saved at AED 750,000,000 on a car listed at AED 14,568,982 with nothing
+ * more than a quiet "above the listed price" line.
+ */
+export const FAR_ABOVE_LISTED_PERCENT = 25;
+
+export function percentFarAboveListed(proposedFils: bigint | null, listedFils: bigint | null): number | null {
+  if (proposedFils === null || listedFils === null || listedFils <= BigInt(0)) return null;
+  if (proposedFils <= listedFils) return null;
+  const percent = Number(((proposedFils - listedFils) * BigInt(100)) / listedFils);
+  return percent > FAR_ABOVE_LISTED_PERCENT ? percent : null;
+}

@@ -22,11 +22,7 @@ import { OfferCodesTab } from "@/src/components/offers/detail/offer-codes-tab";
 import { OfferAuditTab, OfferHistoryTab } from "@/src/components/offers/detail/offer-history-tab";
 import { OfferRedemptionsTab } from "@/src/components/offers/detail/offer-redemptions-tab";
 
-import {
-  archiveOfferAction,
-  duplicateOfferAction,
-  setOfferStatusAction,
-} from "@/app/admin/offers/actions";
+import { archiveOfferAction, duplicateOfferAction, setOfferStatusAction } from "@/app/admin/offers/actions";
 import type { OfferDetail } from "@/src/lib/types/offer-detail";
 import { PROMOTION_TYPE_LABELS, STACKING_POLICY_LABELS } from "@/src/lib/types/offers";
 import { formatFils } from "@/src/lib/utils/sales-money";
@@ -129,10 +125,7 @@ export function OfferDetailClient({ detail, permissions }: OfferDetailClientProp
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <OfferTypeBadge type={detail.promotionType} />
 
-              <DiscountBadge
-                discountType={detail.discountType}
-                discountValue={detail.discountValue}
-              />
+              <DiscountBadge discountType={detail.discountType} discountValue={detail.discountValue} />
 
               {detail.reference && (
                 <span className="text-body-sm text-text-muted font-mono">{detail.reference}</span>
@@ -259,11 +252,7 @@ export function OfferDetailClient({ detail, permissions }: OfferDetailClientProp
         <TabPanel id="overview">
           <div className="flex flex-col gap-4">
             <div className="surface-card p-5">
-              <CampaignTimeline
-                startsAt={detail.startsAt}
-                endsAt={detail.endsAt}
-                status={detail.status}
-              />
+              <CampaignTimeline startsAt={detail.startsAt} endsAt={detail.endsAt} status={detail.status} />
             </div>
 
             <div className="surface-card p-5">
@@ -274,7 +263,7 @@ export function OfferDetailClient({ detail, permissions }: OfferDetailClientProp
                   value={
                     detail.discountType === "percentage"
                       ? `${detail.discountValue}% off`
-                      : `AED ${detail.discountValue.toLocaleString()} off`
+                      : `AED ${detail.discountValue.toLocaleString("en-AE")} off`
                   }
                 />
                 <ReviewLine label="Combining" value={STACKING_POLICY_LABELS[detail.stackingPolicy]} />
@@ -283,8 +272,8 @@ export function OfferDetailClient({ detail, permissions }: OfferDetailClientProp
                   label="Times used"
                   value={
                     detail.maxRedemptions === null
-                      ? `${detail.redemptionCount.toLocaleString()} (no limit)`
-                      : `${detail.redemptionCount.toLocaleString()} of ${detail.maxRedemptions.toLocaleString()}`
+                      ? `${detail.redemptionCount.toLocaleString("en-AE")} (no limit)`
+                      : `${detail.redemptionCount.toLocaleString("en-AE")} of ${detail.maxRedemptions.toLocaleString("en-AE")}`
                   }
                 />
                 <ReviewLine
@@ -309,9 +298,7 @@ export function OfferDetailClient({ detail, permissions }: OfferDetailClientProp
                 <p className="text-text-subtle mb-2 text-xs font-medium tracking-wide uppercase">
                   Internal notes
                 </p>
-                <p className="text-body-sm text-text-primary whitespace-pre-wrap">
-                  {detail.internalNotes}
-                </p>
+                <p className="text-body-sm text-text-primary whitespace-pre-wrap">{detail.internalNotes}</p>
               </div>
             )}
           </div>
@@ -331,22 +318,16 @@ export function OfferDetailClient({ detail, permissions }: OfferDetailClientProp
                 value={
                   detail.discountType === "percentage"
                     ? `${detail.discountValue}%`
-                    : `AED ${detail.discountValue.toLocaleString()}`
+                    : `AED ${detail.discountValue.toLocaleString("en-AE")}`
                 }
               />
               <ReviewLine
                 label="Minimum price"
-                value={
-                  detail.minPurchaseFils
-                    ? formatFils(BigInt(detail.minPurchaseFils))
-                    : "No minimum"
-                }
+                value={detail.minPurchaseFils ? formatFils(BigInt(detail.minPurchaseFils)) : "No minimum"}
               />
               <ReviewLine
                 label="Discount cap"
-                value={
-                  detail.maxDiscountFils ? formatFils(BigInt(detail.maxDiscountFils)) : "No cap"
-                }
+                value={detail.maxDiscountFils ? formatFils(BigInt(detail.maxDiscountFils)) : "No cap"}
               />
               <ReviewLine label="Combining" value={STACKING_POLICY_LABELS[detail.stackingPolicy]} />
               <ReviewLine
@@ -415,8 +396,8 @@ export function OfferDetailClient({ detail, permissions }: OfferDetailClientProp
               <div>
                 <p className="text-body text-text-primary">Every eligible vehicle in stock.</p>
                 <p className="text-body-sm text-text-muted mt-1">
-                  No targeting was set, so this campaign applies across the board — including
-                  vehicles that arrive after it was created.
+                  No targeting was set, so this campaign applies across the board — including vehicles that
+                  arrive after it was created.
                 </p>
               </div>
             ) : (
@@ -446,38 +427,27 @@ export function OfferDetailClient({ detail, permissions }: OfferDetailClientProp
         <TabPanel id="schedule">
           <div className="flex flex-col gap-4">
             <div className="surface-card p-5">
-              <CampaignTimeline
-                startsAt={detail.startsAt}
-                endsAt={detail.endsAt}
-                status={detail.status}
-              />
+              <CampaignTimeline startsAt={detail.startsAt} endsAt={detail.endsAt} status={detail.status} />
             </div>
 
             <div className="surface-card p-5">
               <div className="divide-border divide-y">
                 <ReviewLine
                   label="Starts"
-                  value={
-                    detail.startsAt
-                      ? formatDateTimeFull(detail.startsAt)
-                      : "As soon as it is published"
-                  }
+                  value={detail.startsAt ? formatDateTimeFull(detail.startsAt) : "As soon as it is published"}
                 />
                 <ReviewLine
                   label="Ends"
                   value={detail.endsAt ? formatDateTimeFull(detail.endsAt) : "When somebody pauses it"}
                 />
                 <ReviewLine label="Status" value={detail.status} />
-                <ReviewLine
-                  label="Applying to new deals"
-                  value={detail.isActive ? "Yes" : "No"}
-                />
+                <ReviewLine label="Applying to new deals" value={detail.isActive ? "Yes" : "No"} />
               </div>
 
               <p className="text-body-sm text-text-muted mt-4">
-                Dates are Dubai time (UTC+04:00, no daylight saving). Whether a campaign applies is
-                decided in the database from its status and dates — not by a timer in anybody&apos;s
-                browser — so a campaign starts and ends on time with nobody logged in.
+                Dates are Dubai time (UTC+04:00, no daylight saving). Whether a campaign applies is decided in
+                the database from its status and dates — not by a timer in anybody&apos;s browser — so a
+                campaign starts and ends on time with nobody logged in.
               </p>
             </div>
           </div>

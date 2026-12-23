@@ -11,7 +11,7 @@ import re
 import sys
 import pathlib
 
-REPO = pathlib.Path("/home/claude/hushlushtechnologies/optimus_megatron_crm")
+REPO = pathlib.Path(__file__).resolve().parent.parent
 
 ACTION_FILES = [
     "app/admin/enquiries/actions.ts",
@@ -176,7 +176,7 @@ report(
 print("\n5. Customer media is private, reached by signed URL")
 # =====================================================================
 
-migration = pathlib.Path("/home/claude/sprint-7-batch-1/sql/01-phase-1-migration.sql").read_text()
+migration = (pathlib.Path(__file__).resolve().parent.parent / "sql" / "01-phase-1-migration.sql").read_text()
 
 bucket_public = re.search(
     r"insert into storage\.buckets.*?values\s*\(\s*'enquiry-media'\s*,\s*'enquiry-media'\s*,\s*(true|false)",
@@ -235,7 +235,7 @@ forbidden = [
 ]
 report("the finance schema collects no income, ID or documents", not forbidden, ", ".join(forbidden))
 
-workflow_sql = pathlib.Path("/home/claude/sprint-7-batch-1/sql/03-phase-15-workflows.sql").read_text()
+workflow_sql = (pathlib.Path(__file__).resolve().parent.parent / "sql" / "03-phase-15-workflows.sql").read_text()
 approval_statuses = re.findall(r"'([^']*[Aa]pproved[^']*)'", strip_sql_comments(workflow_sql))
 report(
     "no enquiry status reads as a finance approval",

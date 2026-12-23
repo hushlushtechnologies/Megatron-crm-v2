@@ -129,6 +129,7 @@ export function CustomersPageClient({
           value={metrics.total}
           icon={<Users />}
           change={metrics.totalChange}
+          changeIsPercentage={false}
           trend={metrics.totalTrend}
         />
 

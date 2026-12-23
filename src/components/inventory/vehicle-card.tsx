@@ -33,7 +33,7 @@ interface VehicleCardProps {
 }
 
 function formatAED(value: number | null) {
-  return value === null ? "Price on request" : `AED ${value.toLocaleString()}`;
+  return value === null ? "Price on request" : `AED ${value.toLocaleString("en-AE")}`;
 }
 
 export function VehicleCard({
@@ -124,7 +124,7 @@ export function VehicleCard({
           {car.mileage_km !== null && (
             <span className="flex items-center gap-1">
               <Gauge className="size-3.5" aria-hidden="true" />
-              {car.mileage_km.toLocaleString()} km
+              {car.mileage_km.toLocaleString("en-AE")} km
             </span>
           )}
           {car.location?.name && (

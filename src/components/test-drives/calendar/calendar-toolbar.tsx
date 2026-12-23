@@ -86,7 +86,7 @@ export function CalendarToolbar({
 
         <div className="flex flex-wrap items-center gap-3">
           <p aria-live="polite" className="text-body-sm text-text-muted">
-            {count.toLocaleString()} {count === 1 ? "appointment" : "appointments"}
+            {count.toLocaleString("en-AE")} {count === 1 ? "appointment" : "appointments"}
           </p>
 
           <div

@@ -324,7 +324,7 @@ export function describeDreamCar(details: EnquiryDreamCarDetails): string {
 
 /** The budget as a phrase, however much of it they gave. */
 export function describeBudget(min: number | null, max: number | null): string | null {
-  const money = (value: number) => `AED ${value.toLocaleString()}`;
+  const money = (value: number) => `AED ${value.toLocaleString("en-AE")}`;
 
   if (min !== null && max !== null) return min === max ? money(min) : `${money(min)} – ${money(max)}`;
   if (max !== null) return `Up to ${money(max)}`;

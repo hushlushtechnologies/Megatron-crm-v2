@@ -224,7 +224,7 @@ export function getTestDriveColumns({
           <Dropdown>
             <DropdownTrigger>
               <IconButton aria-label={`Actions for ${testDrive.test_drive_number}`} variant="ghost" size="sm">
-                <MoreVertical className="size-4" />
+                <MoreVertical className="size-4" aria-hidden="true" />
               </IconButton>
             </DropdownTrigger>
             <DropdownContent align="end" className="w-60 py-1">

@@ -123,10 +123,7 @@ export function getOfferColumns({
       enableSorting: false,
       size: 130,
       cell: ({ row }) => (
-        <DiscountBadge
-          discountType={row.original.discountType}
-          discountValue={row.original.discountValue}
-        />
+        <DiscountBadge discountType={row.original.discountType} discountValue={row.original.discountValue} />
       ),
     }),
 
@@ -189,14 +186,14 @@ export function getOfferColumns({
         const offer = row.original;
 
         if (offer.maxRedemptions === null) {
-          return <span className="tabular-nums">{offer.redemptionCount.toLocaleString()}</span>;
+          return <span className="tabular-nums">{offer.redemptionCount.toLocaleString("en-AE")}</span>;
         }
 
         const exhausted = offer.redemptionCount >= offer.maxRedemptions;
 
         return (
           <span className={exhausted ? "text-warning font-medium tabular-nums" : "tabular-nums"}>
-            {offer.redemptionCount.toLocaleString()} / {offer.maxRedemptions.toLocaleString()}
+            {offer.redemptionCount.toLocaleString("en-AE")} / {offer.maxRedemptions.toLocaleString("en-AE")}
           </span>
         );
       },
@@ -276,12 +273,7 @@ export function getOfferColumns({
         return (
           <Dropdown>
             <DropdownTrigger>
-              <IconButton
-                aria-label={`Actions for ${offer.name}`}
-                variant="ghost"
-                size="sm"
-                disabled={busy}
-              >
+              <IconButton aria-label={`Actions for ${offer.name}`} variant="ghost" size="sm" disabled={busy}>
                 <MoreVertical className="size-4" aria-hidden="true" />
               </IconButton>
             </DropdownTrigger>

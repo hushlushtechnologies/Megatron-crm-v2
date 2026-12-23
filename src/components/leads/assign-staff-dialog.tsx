@@ -36,11 +36,12 @@ export function AssignStaffDialog({
         const result = await assignLeadStaff(leadId, staffId);
         if (result.error) {
           toast.error(result.error);
-          return;
+          return false;
         }
         const staffName = staffOptions.find((s) => s.id === staffId)?.full_name ?? "Unknown";
         toast.success(currentStaffId ? "Staff reassigned successfully" : "Staff assigned successfully");
         onAssigned(staffId, staffName);
+        return true;
       }}
     />
   );

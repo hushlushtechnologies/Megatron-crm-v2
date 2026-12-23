@@ -10,7 +10,7 @@ export function generateCustomerPdf(rows: CustomerExportRow[]): Buffer {
   doc.setFontSize(10);
   doc.setTextColor(120);
   doc.text(
-    `Generated ${new Date().toLocaleString()} · ${rows.length} customer${rows.length === 1 ? "" : "s"}`,
+    `Generated ${new Date().toLocaleString("en-AE", { timeZone: "Asia/Dubai" })} · ${rows.length} customer${rows.length === 1 ? "" : "s"}`,
     14,
     21,
   );
@@ -24,7 +24,7 @@ export function generateCustomerPdf(rows: CustomerExportRow[]): Buffer {
       r.email,
       r.phone,
       r.lifecycle_status,
-      new Date(r.created_at).toLocaleDateString(),
+      new Date(r.created_at).toLocaleDateString("en-AE", { timeZone: "Asia/Dubai" }),
       String(r.activeDealsCount),
       String(r.purchasedCount),
     ]),

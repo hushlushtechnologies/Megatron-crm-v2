@@ -97,6 +97,7 @@ export function LeadsPageClient({
           value={metrics.total}
           icon={<Target />}
           change={metrics.totalChange}
+          changeIsPercentage={false}
           trend={metrics.totalTrend}
         />
         <MetricCard label="New Leads" value={metrics.newLeads} icon={<Sparkles />} />

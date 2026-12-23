@@ -53,7 +53,7 @@ export function ReportCustomersClient({
     repeatBuyers: data.repeatBuyers,
     /* averageCustomerValue is ReportFigure<Money | null>: null inside a
        successful figure means "no buyers to average", which is different
-       from the lookup failing. The card renders 0 for it rather than
+       from the lookup failing. The card renders "—" for it rather than
        "Unavailable", so the two cases are coerced here deliberately. */
     averageCustomerValue: {
       ...data.averageCustomerValue,
